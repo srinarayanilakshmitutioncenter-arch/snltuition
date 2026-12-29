@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SNL Daily Free CBT Portal</title>
+  <title>SNL Daily Free CBT Portal | Sri Narayani Lakshmi Tuition Center</title>
+  <meta name="description" content="Sri Narayani Lakshmi Tuition Center Tindivanam — Free Daily Computer-Based Test (CBT) for Classes 6 to 12, JEE & NEET students." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="SNL Daily Free CBT Portal" />
+  <meta property="og:description" content="Practice daily free online CBT exams for Class 6–12, JEE & NEET with instant scorecard." />
+  <meta property="og:type" content="website" />
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; }
@@ -113,6 +118,7 @@
     }
     .review-item.ok { border-left: 5px solid #16a34a; background: #f0fdf4; }
     .review-item.bad { border-left: 5px solid #dc2626; background: #fef2f2; }
+    .review-item.skip { border-left: 5px solid #64748b; background: #f8fafc; }
     .review-tag {
       display: inline-block;
       font-size: 11px;
@@ -123,6 +129,7 @@
     }
     .ok .review-tag { background: #dcfce7; color: #166534; }
     .bad .review-tag { background: #fee2e2; color: #991b1b; }
+    .skip .review-tag { background: #e2e8f0; color: #334155; }
     .fb-box {
       margin-top: 22px;
       padding: 18px;
@@ -141,13 +148,18 @@
       background: #fff;
     }
     .fb-status { margin-top: 10px; font-size: 13.5px; font-weight: 700; color: #166534; }
+    .ad-slot {
+      margin: 18px 0 6px;
+      min-height: 0;
+      text-align: center;
+    }
 
     @media (max-width: 800px) {
       .wrap { grid-template-columns: 1fr; }
       .sc-stats { grid-template-columns: 1fr; }
     }
     @media print {
-      .topbar, .fb-box, .no-print, #proctorBar { display: none !important; }
+      .topbar, .fb-box, .no-print, #proctorBar, .ad-slot { display: none !important; }
       body { background: #fff; }
       .scorecard { box-shadow: none; border: 1px solid #cbd5e1; }
     }
@@ -157,7 +169,7 @@
   <header class="topbar">
     <div class="brand">
       <div class="logo-wrap">
-        <img src="logo.png" alt="SNL Logo" onerror="this.style.display='none'; document.getElementById('topFallback').style.display='block';" />
+        <img src="./logo.png" alt="SNL Logo" onerror="this.style.display='none'; document.getElementById('topFallback').style.display='block';" />
         <span id="topFallback" class="logo-fallback" style="display:none;">SNL</span>
       </div>
       <div>
@@ -168,7 +180,7 @@
     <div class="timers">
       <span id="qTimer" class="timer q-timer">Q Time: 01:30</span>
       <span id="totalTimer" class="timer">Total: 04:30</span>
-      <a href="index.html" class="btn btn-dark">← Back</a>
+      <a href="./index.html" class="btn btn-dark">← Back</a>
     </div>
   </header>
 
@@ -177,7 +189,7 @@
       <div id="qNum" style="font-size:13px; font-weight:700; color:#475569; margin-bottom:10px;"></div>
       <h2 id="qText" style="margin:0 0 16px; font-size:18px;"></h2>
       <div id="qOpts"></div>
-      <div class="actions">
+      <div class="actions" id="examActions">
         <button type="button" class="btn btn-dark" onclick="prevQ()">← Previous</button>
         <button type="button" class="btn btn-purple" onclick="markReview()">Mark for Review</button>
         <button type="button" class="btn btn-blue" onclick="nextQ()">Save &amp; Next →</button>
@@ -194,7 +206,7 @@
   <section class="card scorecard" id="resultArea" style="display:none;">
     <div class="sc-banner">
       <div class="logo-wrap" style="width:58px; height:58px;">
-        <img src="logo.png" alt="SNL Logo" onerror="this.style.display='none'; document.getElementById('scFallback').style.display='block';" />
+        <img src="./logo.png" alt="SNL Logo" onerror="this.style.display='none'; document.getElementById('scFallback').style.display='block';" />
         <span id="scFallback" class="logo-fallback" style="display:none;">SNL</span>
       </div>
       <div class="sc-title-group">
@@ -222,6 +234,9 @@
         <button type="button" class="btn btn-green" onclick="window.print()">🖨 Download / Print Scorecard</button>
       </div>
 
+      <!-- AdSense Safe Slot (Result Page Only — After Approval paste your ad unit here) -->
+      <div class="ad-slot no-print" id="resultAdSlot"></div>
+
       <div class="fb-box">
         <strong>Student Feedback Upload (கருத்துப் பதிவு)</strong>
         <select id="fbRating">
@@ -233,7 +248,7 @@
         <textarea id="fbText" rows="3" placeholder="தேர்வு எப்படி இருந்தது? கேள்விகள் / நேரம் பற்றி உங்கள் கருத்து..."></textarea>
         <div class="actions">
           <button type="button" class="btn btn-blue" onclick="uploadFeedback()">Submit Feedback</button>
-          <a href="index.html" class="btn btn-dark">Return to SNL Portal</a>
+          <a href="./index.html" class="btn btn-dark">Return to SNL Portal</a>
         </div>
         <div id="fbStatus" class="fb-status"></div>
       </div>
@@ -278,7 +293,7 @@
     }
 
     function recordViolation(reason) {
-      if (submitted) return;
+      if (submitted || !QUESTIONS.length) return;
       violations++;
       if (violations >= MAX_VIOLATIONS) {
         showProctorBanner(`🚫 Exam Auto-Submitted (${reason} — ${violations}/${MAX_VIOLATIONS} limit reached)`);
@@ -304,12 +319,13 @@
     }
 
     function updateTimersUI() {
-      document.getElementById("qTimer").textContent = `Q Time: ${fmt(Math.max(0, qRemaining[idx]))}`;
+      const qLeft = qRemaining[idx] !== undefined ? Math.max(0, qRemaining[idx]) : 0;
+      document.getElementById("qTimer").textContent = `Q Time: ${fmt(qLeft)}`;
       document.getElementById("totalTimer").textContent = `Total: ${fmt(Math.max(0, totalLeft))}`;
     }
 
     const iv = setInterval(() => {
-      if (submitted) return;
+      if (submitted || !QUESTIONS.length) return;
       if (totalLeft > 0) totalLeft--;
       if (qRemaining[idx] > 0) qRemaining[idx]--;
       updateTimersUI();
@@ -359,21 +375,25 @@
     }
 
     async function submitExam() {
-      if (submitted) return;
+      if (submitted || !QUESTIONS.length) return;
       submitted = true;
       clearInterval(iv);
 
       let correct = 0, wrong = 0, skipped = 0;
       const reviewHtml = QUESTIONS.map((q, i) => {
         const picked = answers[i];
-        const isOk = picked === q.ans;
-        if (picked === undefined) skipped++;
+        const isSkipped = picked === undefined;
+        const isOk = !isSkipped && picked === q.ans;
+        if (isSkipped) skipped++;
         else if (isOk) correct++;
         else wrong++;
 
-        const yourAns = picked === undefined ? "Not Answered" : q.opts[picked];
-        return `<div class="review-item ${isOk ? "ok" : "bad"}">
-          <strong>Q${i + 1}:</strong><span class="review-tag">${isOk ? "CORRECT" : "WRONG"}</span> ${q.q}<br/>
+        const rowClass = isSkipped ? "skip" : (isOk ? "ok" : "bad");
+        const tagText = isSkipped ? "SKIPPED" : (isOk ? "CORRECT" : "WRONG");
+        const yourAns = isSkipped ? "Not Answered" : q.opts[picked];
+
+        return `<div class="review-item ${rowClass}">
+          <strong>Q${i + 1}:</strong><span class="review-tag">${tagText}</span> ${q.q}<br/>
           <span>Your Answer: <b>${yourAns}</b> | Correct: <b>${q.opts[q.ans]}</b></span>
         </div>`;
       }).join("");
@@ -520,13 +540,17 @@
 
         let finalList = filterByClassOrTrack(normalized, studentClass, testCode);
 
-        // If a specific class (like 6/7/8) has no questions added yet, show a clear message instead of mixing all 51
+        // If a specific class (like 6/7/8) has no questions added yet, stop timer cleanly & show message
         if (!finalList.length) {
           QUESTIONS.length = 0;
+          clearInterval(iv);
+          document.getElementById("qTimer").textContent = "Q Time: 00:00";
+          document.getElementById("totalTimer").textContent = "Total: 00:00";
           document.getElementById("qNum").textContent = `${classLabel}`;
           document.getElementById("qText").textContent = `${classLabel}-க்கான கேள்விகள் இன்னும் Master Sheet-ல் சேர்க்கப்படவில்லை.`;
           document.getElementById("qOpts").innerHTML = "";
           document.getElementById("palette").innerHTML = "";
+          document.getElementById("examActions").style.display = "none";
           return;
         }
 
@@ -537,6 +561,7 @@
         review = {};
         qRemaining.splice(0, qRemaining.length, ...QUESTIONS.map(item => Number(item.sec) || 90));
         totalLeft = qRemaining.reduce((sum, s) => sum + s, 0);
+        document.getElementById("examActions").style.display = "flex";
         render();
       } catch (e) {
         console.error("Question load failed:", e);
