@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sri Narayani Lakshmi — Free Mock Test CBT Portal</title>
+  <title>Sri Narayani Lakshmi — JEE &amp; NEET Free Mock Test CBT Portal</title>
+  <meta name="description" content="Sri Narayani Lakshmi Tuition Center Tindivanam — Free JEE-Main & NEET (UG) Computer-Based Mock Test (+4 / -1) with instant Official Scorecard." />
+  <meta name="robots" content="index, follow" />
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Arial, system-ui, sans-serif; background: #eef2f7; color: #111827; }
@@ -87,8 +89,9 @@
     .sc-stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 16px; }
     .sc-stat { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; text-align: center; background: #fff; }
     .sc-stat b { display: block; font-size: 19px; }
-    .rev { border: 1px solid #e5e7eb; border-left: 4px solid #16a34a; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; font-size: 13.5px; }
+    .rev { border: 1px solid #e5e7eb; border-left: 4px solid #16a34a; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; font-size: 13.5px; background: #f0fdf4; }
     .rev.bad { border-left-color: #dc2626; background: #fef2f2; }
+    .rev.skip { border-left-color: #64748b; background: #f8fafc; }
     @media (max-width: 900px) { .exam-grid, .sc-grid, .sc-stats { grid-template-columns: 1fr; } }
     @media print { .nta-hdr, .nta-sub, #proctorBar, #calcModal, .no-print { display: none !important; } }
   </style>
@@ -99,7 +102,7 @@
   <header class="nta-hdr">
     <div class="brand">
       <div class="logo-box">
-        <img src="logo.png" alt="Sri Narayani Lakshmi" onerror="this.style.display='none'; document.getElementById('hFb').style.display='block';" />
+        <img src="./logo.png" alt="Sri Narayani Lakshmi" onerror="this.style.display='none'; document.getElementById('hFb').style.display='block';" />
         <span id="hFb" style="display:none;">Sri Narayani Lakshmi</span>
       </div>
       <div>
@@ -109,7 +112,7 @@
     </div>
     <div style="display:flex; gap:8px; align-items:center;">
       <button id="calcToggleBtn" class="btn b-slate" style="display:none;" onclick="toggleCalc()">🧮 Calculator</button>
-      <a href="index.html" class="btn b-gray">Home</a>
+      <a href="./index.html" class="btn b-gray">Home</a>
     </div>
   </header>
   <div class="nta-sub">
@@ -117,7 +120,7 @@
     <span id="hdrTimer">Remaining Time: 03:00:00</span>
   </div>
 
-  <!-- Step 1: Candidate Entry (No Login ID / Password) -->
+  <!-- Step 1: Candidate Entry -->
   <section class="login-card" id="stepLogin">
     <div class="login-top">Free Mock Test — Candidate Entry</div>
     <div class="login-body">
@@ -235,7 +238,7 @@
     <aside>
       <div class="cand">
         <div class="cand-pic">
-          <img src="logo.png" alt="Sri Narayani Lakshmi" onerror="this.style.display='none'; this.parentNode.textContent='Sri Narayani Lakshmi';" />
+          <img src="./logo.png" alt="Sri Narayani Lakshmi" onerror="this.style.display='none'; this.parentNode.textContent='Sri Narayani Lakshmi';" />
         </div>
         <div style="font-size:12px; line-height:1.45;">
           <div>Name: <b id="cNameDisp">Guest</b></div>
@@ -297,7 +300,7 @@
         <textarea id="fbComment" rows="2" placeholder="கருத்து எழுதுங்க..." style="width:100%; padding:8px; margin-top:8px;"></textarea>
         <div style="margin-top:8px; display:flex; gap:8px;">
           <button class="btn b-blue" onclick="sendFeedback()">Submit Feedback</button>
-          <a href="index.html" class="btn b-gray">Return Home</a>
+          <a href="./index.html" class="btn b-gray">Return Home</a>
         </div>
         <div id="fbMsg" style="margin-top:8px; font-weight:700; color:#15803d;"></div>
       </div>
@@ -433,8 +436,11 @@
       sideTimer.textContent = t;
     }
     function renderQ() {
-      const item = QUESTIONS[idx]; visited[idx] = true;
-      qTitle.textContent = `Question ${idx + 1}:`; qText.textContent = item.q;
+      const item = QUESTIONS[idx];
+      if (!item) return;
+      visited[idx] = true;
+      qTitle.textContent = `Question ${idx + 1} of ${QUESTIONS.length}:`;
+      qText.textContent = item.q;
       qOpts.innerHTML = item.opts.map((o, i) => `<label class="opt"><input type="radio" name="opt" ${answers[idx]===i?"checked":""} onchange="answers[${idx}]=${i};renderPalette();"> ${i+1}. ${o}</label>`).join("");
       updateTimers(); renderPalette();
     }
@@ -469,7 +475,7 @@
       let c=0, w=0, s=0;
       const revHtml = QUESTIONS.map((q, i) => {
         const p = answers[i];
-        if (p === undefined) { s++; return `<div class="rev bad"><b>Q${i+1}:</b> ${q.q}<br/>Your: <b>Not Answered (0)</b> | Correct: <b>${q.opts[q.ans]}</b></div>`; }
+        if (p === undefined) { s++; return `<div class="rev skip"><b>Q${i+1}:</b> ${q.q}<br/>Your: <b>Not Answered (0)</b> | Correct: <b>${q.opts[q.ans]}</b></div>`; }
         if (p === q.ans) { c++; return `<div class="rev"><b>Q${i+1}:</b> ${q.q}<br/>Your: <b>${q.opts[p]} (+4)</b> | Correct: <b>${q.opts[q.ans]}</b></div>`; }
         w++; return `<div class="rev bad"><b>Q${i+1}:</b> ${q.q}<br/>Your: <b>${q.opts[p]} (-1)</b> | Correct: <b>${q.opts[q.ans]}</b></div>`;
       }).join("");
@@ -487,11 +493,10 @@
       stC.textContent = c; stW.textContent = w; stS.textContent = s; stM.textContent = netMarks; stV.textContent = violations;
       scReview.innerHTML = revHtml;
       await postSheet({
-        action:"saveResult", student_name:studentName, class:studentClass,
-        exam_mode:`${TRACK}_${examYear}_MOCK`, score:netMarks, total:maxMarks,
-        correct:c, wrong:w, skipped:s, percentage:pct, grade,
-        violations, auto_submitted_by_proctor:violations>=MAX_VIOLATIONS,
-        submitted_at:new Date().toISOString()
+        action:"save_result", student_name:studentName, name:studentName, class:studentClass,
+        track:TRACK, exam_mode:`${TRACK}_${examYear}_MOCK`, test_code:`${TRACK}_${examYear}_MOCK`,
+        score:netMarks, total:maxMarks, correct:c, wrong:w, skipped:s, pct, percentage:pct, grade,
+        violations, auto_submitted:violations>=MAX_VIOLATIONS, submitted_at:new Date().toISOString()
       });
     }
 
@@ -499,12 +504,28 @@
       const rating = fbRating.value, feedback = fbComment.value.trim();
       if (!feedback) { fbMsg.textContent = "கருத்து எழுதுங்க."; return; }
       const ok = await postSheet({
-        action:"saveFeedback", student_name:studentName, class:studentClass,
-        exam_mode:`${TRACK}_${examYear}_MOCK`, score:`${lastMarks}/${lastMaxMarks}`,
-        rating, feedback, submitted_at:new Date().toISOString()
+        action:"save_feedback", student_name:studentName, name:studentName, class:studentClass,
+        track:TRACK, exam_mode:`${TRACK}_${examYear}_MOCK`, score:`${lastMarks}/${lastMaxMarks}`,
+        rating, comment:feedback, feedback, submitted_at:new Date().toISOString()
       });
       fbMsg.textContent = ok ? "✅ Feedback sent to Sheet!" : "✅ Saved locally.";
       fbComment.value = "";
+    }
+
+    function normalizeQuestions(rawList) {
+      const ansMap = { A: 0, B: 1, C: 2, D: 3 };
+      return rawList.map(q => {
+        const opts = Array.isArray(q.opts)
+          ? q.opts
+          : [q.opt_a ?? "", q.opt_b ?? "", q.opt_c ?? "", q.opt_d ?? ""].map(String);
+        let ansIdx = 0;
+        if (typeof q.ans === "number") ansIdx = q.ans;
+        else {
+          const letter = String(q.answer || "").trim().toUpperCase();
+          ansIdx = ansMap[letter] !== undefined ? ansMap[letter] : 0;
+        }
+        return { q: String(q.q || q.question || "").trim(), opts, ans: ansIdx };
+      }).filter(item => item.q !== "" && item.opts.length > 0);
     }
 
     async function loadQuestionsFromSheet() {
@@ -514,9 +535,12 @@
         const r = await fetch(`${SNL_EXEC_URL}${sep}action=questions&track=${TRACK}&_t=${Date.now()}`, { cache:"no-store" });
         const d = await r.json();
         if (d && d.ok && Array.isArray(d.questions) && d.questions.length) {
-          QUESTIONS = d.questions.map(q => ({ ...q }));
-          idx = 0; answers = {}; review = {}; visited = { 0: true }; totalLeft = PRESETS[TRACK].totalSec;
-          renderQ();
+          const normalized = normalizeQuestions(d.questions);
+          if (normalized.length) {
+            QUESTIONS = normalized;
+            idx = 0; answers = {}; review = {}; visited = { 0: true }; totalLeft = PRESETS[TRACK].totalSec;
+            renderQ();
+          }
         }
       } catch (e) {}
     }
