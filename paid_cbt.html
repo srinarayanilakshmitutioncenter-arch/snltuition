@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Narayani Lakshmi Tuition Center — Weekly Paid CBT</title>
+  <style>
+    :root {
+      --navy: #0f2c6d;
+      --blue: #1d4ed8;
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --border: #dce3ef;
+      --text: #111827;
+      --muted: #6b7280;
+      --green: #16a34a;
+      --red: #dc2626;
+      --purple: #7c3aed;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: var(--text); }
+    header {
+      background: var(--navy); color: #fff; padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand-title { font-size: 17px; font-weight: 700; }
+    .brand-sub { font-size: 12px; opacity: 0.85; }
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .timer-box {
+      background: #fff; color: var(--navy); font-weight: 700;
+      padding: 6px 12px; border-radius: 6px; font-size: 14px;
+    }
+    .btn {
+      border: none; border-radius: 6px; padding: 9px 14px; font-size: 13px;
+      font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-success { background: var(--green); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-light { background: #e5e7eb; color: var(--text); }
+    .hidden { display: none !important; }
+
+    .container { max-width: 1160px; margin: 18px auto; padding: 0 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+
+    /* 10th / 12th Selection Screen */
+    .class-picker-wrap {
+      max-width: 540px; margin: 48px auto; text-align: center;
+    }
+    .class-picker-wrap h2 { margin: 0 0 8px; color: var(--navy); }
+    .class-picker-wrap p { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+    .class-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .class-choice-btn {
+      border: 2px solid var(--border); background: #f8faff; border-radius: 12px;
+      padding: 26px 16px; cursor: pointer; transition: 0.15s ease;
+    }
+    .class-choice-btn:hover {
+      border-color: var(--blue); background: #eff6ff; transform: translateY(-2px);
+    }
+    .class-choice-title { font-size: 26px; font-weight: 800; color: var(--navy); display: block; }
+    .class-choice-sub { font-size: 13px; color: var(--muted); margin-top: 6px; display: block; }
+
+    .meta-bar {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .meta-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    input, select {
+      padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; background: #fff;
+    }
+    .badge-class {
+      background: #dbeafe; color: var(--navy); font-weight: 700;
+      padding: 6px 12px; border-radius: 999px; font-size: 13px;
+    }
+
+    .exam-grid { display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+    @media (max-width: 900px) { .exam-grid { grid-template-columns: 1fr; } }
+
+    .q-header { display: flex; justify-content: space-between; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .q-text { font-size: 16px; line-height: 1.5; margin-bottom: 14px; }
+    .opt-row {
+      display: flex; align-items: center; gap: 10px; border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; margin-bottom: 9px; cursor: pointer;
+    }
+    .opt-row:hover { background: #f8faff; }
+    .nav-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; justify-content: space-between; }
+    .nav-left, .nav-right { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .palette-title { font-weight: 700; margin-bottom: 10px; color: var(--navy); }
+    .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; margin-bottom: 12px; }
+    .legend span { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid #94a3b8; }
+    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 14px; }
+    .p-btn {
+      height: 36px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;
+      font-weight: 700; cursor: pointer;
+    }
+    .p-answered { background: var(--green); color: #fff; border-color: var(--green); }
+    .p-not-answered { background: var(--red); color: #fff; border-color: var(--red); }
+    .p-review { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .p-current { outline: 2px solid var(--navy); outline-offset: 1px; }
+
+    /* Calculator Popup */
+    .calc-modal {
+      position: fixed; right: 18px; bottom: 18px; width: 270px; z-index: 999;
+      background: #111827; color: #fff; border-radius: 12px; padding: 12px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+    }
+    .calc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
+    .calc-display {
+      width: 100%; background: #1f2937; color: #fff; border: 1px solid #374151;
+      border-radius: 6px; padding: 8px 10px; font-size: 18px; text-align: right; margin-bottom: 8px;
+    }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .c-btn {
+      padding: 10px 0; border: none; border-radius: 6px; font-size: 14px; font-weight: 700;
+      cursor: pointer; background: #374151; color: #fff;
+    }
+    .c-op { background: #2563eb; }
+    .c-eq { background: #16a34a; }
+    .c-clr { background: #dc2626; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand-title">Sri Narayani Lakshmi Tuition Center</div>
+      <div class="brand-sub">Weekly Paid Computer Based Test</div>
+    </div>
+    <div class="header-right" id="examHeaderControls">
+      <div class="timer-box" id="timerBox">Time Left: 60:00</div>
+      <button class="btn btn-light" type="button" onclick="toggleCalc()">Calculator</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Step 1: 10th or 12th Selection Only -->
+    <div id="classPicker" class="card class-picker-wrap hidden">
+      <h2>உங்கள் வகுப்பைத் தேர்ந்தெடுக்கவும்</h2>
+      <p>10th அல்லது 12th கிளிக் செய்தவுடன் தேர்வு திறக்கும்.</p>
+      <div class="class-grid">
+        <button type="button" class="class-choice-btn" onclick="selectClassAndStart('10th')">
+          <span class="class-choice-title">10th</span>
+          <span class="class-choice-sub">Science + Maths</span>
+        </button>
+        <button type="button" class="class-choice-btn" onclick="selectClassAndStart('12th')">
+          <span class="class-choice-title">12th</span>
+          <span class="class-choice-sub">Physics + Chemistry</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 2: Exam Portal -->
+    <div id="examPortal" class="hidden">
+      <div class="card meta-bar">
+        <div class="meta-controls">
+          <span class="badge-class" id="activeClassBadge">Class: 10th</span>
+          <button class="btn btn-light" type="button" onclick="backToClassPicker()">10th / 12th மாற்று</button>
+          <input type="text" id="studentName" placeholder="Student Name / மாணவர் பெயர்" />
+          <select id="batchCode" onchange="loadPaidQuestions()">
+            <option value="W2_MON">W2_MON — Monday Test</option>
+            <option value="W2_THU">W2_THU — Thursday Test</option>
+          </select>
+          <button class="btn btn-light" type="button" onclick="loadPaidQuestions()">Reload</button>
+        </div>
+        <div id="statusText" style="font-size:13px; color:var(--muted);"></div>
+      </div>
+
+      <div class="exam-grid">
+        <div class="card">
+          <div class="q-header">
+            <span id="qCounter">Question No. 0 / 0</span>
+            <span id="qSubject"></span>
+          </div>
+          <div class="q-text" id="qText">கேள்விகள் ஏற்றப்படுகின்றன...</div>
+          <div id="qOptions"></div>
+
+          <div class="nav-bar">
+            <div class="nav-left">
+              <button class="btn btn-success" type="button" onclick="saveAndNext()">Save & Next</button>
+              <button class="btn btn-purple" type="button" onclick="markReviewAndNext()">Mark for Review & Next</button>
+              <button class="btn btn-light" type="button" onclick="clearResponse()">Clear Response</button>
+            </div>
+            <div class="nav-right">
+              <button class="btn btn-light" type="button" onclick="prevQuestion()">« Back</button>
+              <button class="btn btn-primary" type="button" onclick="nextQuestion()">Next »</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="palette-title">Question Palette</div>
+          <div class="legend">
+            <span><i class="dot" style="background:#fff;"></i> Not Visited</span>
+            <span><i class="dot" style="background:var(--red);"></i> Not Answered</span>
+            <span><i class="dot" style="background:var(--green);"></i> Answered</span>
+            <span><i class="dot" style="background:var(--purple);"></i> Marked Review</span>
+          </div>
+          <div class="palette-grid" id="paletteGrid"></div>
+          <button class="btn btn-primary" style="width:100%; justify-content:center;" type="button" onclick="submitExam(false)">SUBMIT EXAM</button>
+        </div>
+      </div>
+
+      <div id="resultCard" class="card hidden" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <!-- Calculator Popup -->
+  <div id="calcModal" class="calc-modal hidden">
+    <div class="calc-top">
+      <span>Calculator</span>
+      <button class="c-btn c-clr" style="padding:2px 8px;" onclick="toggleCalc()">✕</button>
+    </div>
+    <input type="text" id="calcDisplay" class="calc-display" value="0" readonly />
+    <div class="calc-grid">
+      <button class="c-btn c-clr" onclick="calcClear()">C</button>
+      <button class="c-btn c-op" onclick="calcAppend('(')">(</button>
+      <button class="c-btn c-op" onclick="calcAppend(')')">)</button>
+      <button class="c-btn c-op" onclick="calcAppend('/')">÷</button>
+
+      <button class="c-btn" onclick="calcAppend('7')">7</button>
+      <button class="c-btn" onclick="calcAppend('8')">8</button>
+      <button class="c-btn" onclick="calcAppend('9')">9</button>
+      <button class="c-btn c-op" onclick="calcAppend('*')">×</button>
+
+      <button class="c-btn" onclick="calcAppend('4')">4</button>
+      <button class="c-btn" onclick="calcAppend('5')">5</button>
+      <button class="c-btn" onclick="calcAppend('6')">6</button>
+      <button class="c-btn c-op" onclick="calcAppend('-')">−</button>
+
+      <button class="c-btn" onclick="calcAppend('1')">1</button>
+      <button class="c-btn" onclick="calcAppend('2')">2</button>
+      <button class="c-btn" onclick="calcAppend('3')">3</button>
+      <button class="c-btn c-op" onclick="calcAppend('+')">+</button>
+
+      <button class="c-btn" onclick="calcAppend('0')">0</button>
+      <button class="c-btn" onclick="calcAppend('.')">.</button>
+      <button class="c-btn c-eq" style="grid-column: span 2;" onclick="calcEval()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const RAZORPAY_LINK = "https://pages.razorpay.com/snl-paid-cbt";
+    const SNL_EXEC_URL  = "https://script.google.com/macros/s/AKfycbyrH0vsSkROpKXSkdXjiqLTyvt2Jh8mSPNiHtkwBaW2wXAbafiWO6GZ2nJLvmbgHlBl/exec";
+
+    let selectedClass = "";
+    let QUESTIONS = [];
+    let currentIdx = 0;
+    let answers = {};
+    let statuses = {};
+    let timeLeftSec = 60 * 60;
+    let timerInterval = null;
+    let timerStarted = false;
+    let submitted = false;
+
+    function startTimerOnce() {
+      if (timerStarted) return;
+      timerStarted = true;
+      updateTimerText();
+      timerInterval = setInterval(() => {
+        timeLeftSec--;
+        updateTimerText();
+        if (timeLeftSec <= 0) {
+          clearInterval(timerInterval);
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerText() {
+      const m = String(Math.floor(Math.max(0, timeLeftSec) / 60)).padStart(2, "0");
+      const s = String(Math.max(0, timeLeftSec) % 60).padStart(2, "0");
+      document.getElementById("timerBox").textContent = `Time Left: ${m}:${s}`;
+    }
+
+    function selectClassAndStart(cls) {
+      selectedClass = cls;
+      document.getElementById("activeClassBadge").textContent = `Class: ${cls}`;
+      document.getElementById("classPicker").classList.add("hidden");
+      document.getElementById("examPortal").classList.remove("hidden");
+      document.getElementById("resultCard").classList.add("hidden");
+      submitted = false;
+      startTimerOnce();
+      loadPaidQuestions();
+    }
+
+    function backToClassPicker() {
+      document.getElementById("examPortal").classList.add("hidden");
+      document.getElementById("classPicker").classList.remove("hidden");
+    }
+
+    function matchPaidClass(q, targetClass) {
+      const wantNum = String(targetClass || "").replace(/\D/g, ""); // "10" or "12"
+      const clsGroup = String(q.class_group || q.class || "").trim().toUpperCase();
+      const clsNum = clsGroup.replace(/\D/g, "");
+      const code = String(q.test_code || "").trim().toUpperCase();
+
+      if (clsNum && clsNum === wantNum) return true;
+      if (code.startsWith(`C${wantNum}`) || code.startsWith(`P${wantNum}`)) return true;
+      return false;
+    }
+
+    async function loadPaidQuestions() {
+      if (!selectedClass) return;
+      const batch = document.getElementById("batchCode").value;
+      const statusEl = document.getElementById("statusText");
+      document.getElementById("qText").textContent = "கேள்விகள் ஏற்றப்படுகின்றன...";
+      document.getElementById("qOptions").innerHTML = "";
+
+      try {
+        const url = `${SNL_EXEC_URL}?sheet=Weekly_Paid_CBT&t=${Date.now()}`;
+        const res = await fetch(url, { cache: "no-store" });
+        const data = await res.json();
+        const all = Array.isArray(data.questions) ? data.questions : [];
+
+        // Keep only PAID / Weekly_Paid_CBT matching 10th or 12th and batch
+        QUESTIONS = all.filter(q => {
+          const track = String(q.track || "").trim().toUpperCase();
+          const code = String(q.test_code || "").trim().toUpperCase();
+          const qBatch = String(q.batch_code || "").trim().toUpperCase();
+
+          const isPaid = !track || track === "PAID" || code.startsWith("P") || code.startsWith("W");
+          const batchOk = !qBatch || qBatch === batch.toUpperCase();
+          return isPaid && batchOk && matchPaidClass(q, selectedClass);
+        });
+
+        currentIdx = 0;
+        answers = {};
+        statuses = {};
+
+        if (!QUESTIONS.length) {
+          document.getElementById("qCounter").textContent = "Question No. 0 / 0";
+          document.getElementById("qText").textContent = `${selectedClass} (${batch})-க்கு கேள்விகள் இல்லை.`;
+          statusEl.textContent = "0 questions loaded";
+          renderPalette();
+          return;
+        }
+
+        statuses[0] = "not_answered";
+        statusEl.textContent = `${QUESTIONS.length} questions loaded`;
+        renderQuestion();
+        renderPalette();
+      } catch (e) {
+        document.getElementById("qText").textContent = "Sheet-ல இருந்து கேள்விகள் எடுக்க முடியவில்லை.";
+        statusEl.textContent = "Fetch error";
+      }
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      if (!q) return;
+      if (!statuses[currentIdx]) statuses[currentIdx] = "not_answered";
+
+      document.getElementById("qCounter").textContent = `Question No. ${currentIdx + 1} / ${QUESTIONS.length}`;
+      document.getElementById("qSubject").textContent = q.subject ? `Subject: ${q.subject}` : "";
+      document.getElementById("qText").textContent = q.question || q.q || "";
+
+      const opts = [
+        { k: "A", v: q.opt_a },
+        { k: "B", v: q.opt_b },
+        { k: "C", v: q.opt_c },
+        { k: "D", v: q.opt_d }
+      ].filter(o => o.v !== undefined && String(o.v).trim() !== "");
+
+      const picked = answers[currentIdx] || "";
+      document.getElementById("qOptions").innerHTML = opts.map(o => `
+        <label class="opt-row">
+          <input type="radio" name="opt" value="${o.k}" ${picked === o.k ? "checked" : ""} onchange="selectOption('${o.k}')" />
+          <span><b>${o.k})</b> ${o.v}</span>
+        </label>
+      `).join("");
+    }
+
+    function selectOption(val) {
+      answers[currentIdx] = val;
+      if (statuses[currentIdx] !== "review") statuses[currentIdx] = "answered";
+      renderPalette();
+    }
+
+    function saveAndNext() {
+      const picked = document.querySelector('input[name="opt"]:checked');
+      if (picked) {
+        answers[currentIdx] = picked.value;
+        statuses[currentIdx] = "answered";
+      } else {
+        statuses[currentIdx] = "not_answered";
+      }
+      nextQuestion();
+    }
+
+    function markReviewAndNext() {
+      const picked = document.querySelector('input[name="opt"]:checked');
+      if (picked) answers[currentIdx] = picked.value;
+      statuses[currentIdx] = "review";
+      nextQuestion();
+    }
+
+    function clearResponse() {
+      delete answers[currentIdx];
+      statuses[currentIdx] = "not_answered";
+      renderQuestion();
+      renderPalette();
+    }
+
+    function goToQuestion(i) {
+      currentIdx = i;
+      renderQuestion();
+      renderPalette();
+    }
+    function prevQuestion() { if (currentIdx > 0) goToQuestion(currentIdx - 1); }
+    function nextQuestion() { if (currentIdx < QUESTIONS.length - 1) goToQuestion(currentIdx + 1); }
+
+    function renderPalette() {
+      const grid = document.getElementById("paletteGrid");
+      grid.innerHTML = QUESTIONS.map((_, i) => {
+        const st = statuses[i] || "";
+        const cls =
+          st === "answered" ? "p-answered" :
+          st === "review" ? "p-review" :
+          st === "not_answered" ? "p-not-answered" : "";
+        const cur = i === currentIdx ? "p-current" : "";
+        return `<button class="p-btn ${cls} ${cur}" type="button" onclick="goToQuestion(${i})">${i + 1}</button>`;
+      }).join("");
+    }
+
+    async function submitExam(isAuto) {
+      if (submitted) return;
+      if (!isAuto && !confirm("Exam-ஐ Submit செய்யலாமா?")) return;
+      submitted = true;
+      clearInterval(timerInterval);
+
+      let score = 0, wrong = 0, skipped = 0;
+      QUESTIONS.forEach((q, i) => {
+        const correct = String(q.answer || "").trim().toUpperCase();
+        if (!answers[i]) skipped++;
+        else if (answers[i] === correct) score++;
+        else wrong++;
+      });
+
+      const total = QUESTIONS.length;
+      const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+      const name = (document.getElementById("studentName").value || "Student").trim();
+      const batch = document.getElementById("batchCode").value;
+      const mode = `WEEKLY_PAID_${batch}_${selectedClass}`;
+
+      const resCard = document.getElementById("resultCard");
+      resCard.classList.remove("hidden");
+      resCard.innerHTML = `
+        <h3>Exam Submitted ${isAuto ? "(Auto-Submitted)" : ""}</h3>
+        <p><b>Student:</b> ${name} | <b>Class:</b> ${selectedClass} | <b>Batch:</b> ${batch}</p>
+        <p><b>Score:</b> ${score} / ${total} (${pct}%) | <b>Correct:</b> ${score} | <b>Wrong:</b> ${wrong} | <b>Skipped:</b> ${skipped}</p>
+        <p><b>Mode:</b> ${mode}</p>
+      `;
+
+      if (SNL_EXEC_URL && !SNL_EXEC_URL.includes("YOUR_APPS_SCRIPT")) {
+        try {
+          await fetch(SNL_EXEC_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "save_result",
+              student_id: `PAID-${selectedClass}`,
+              name,
+              student_name: name,
+              track: "PAID",
+              class_group: selectedClass,
+              batch_code: batch,
+              test_code: `${batch}_${selectedClass}`,
+              score,
+              total,
+              pct,
+              correct: score,
+              wrong,
+              skipped,
+              mode
+            })
+          });
+        } catch (_) {}
+      }
+    }
+
+    /* Calculator */
+    function toggleCalc() { document.getElementById("calcModal").classList.toggle("hidden"); }
+    function calcClear() { document.getElementById("calcDisplay").value = "0"; }
+    function calcAppend(ch) {
+      const el = document.getElementById("calcDisplay");
+      el.value = (el.value === "0" && /[0-9(]/.test(ch)) ? ch : el.value + ch;
+    }
+    function calcEval() {
+      const el = document.getElementById("calcDisplay");
+      try {
+        const expr = el.value.replace(/[^0-9+\-*/().]/g, "");
+        const val = Function(`"use strict"; return (${expr})`)();
+        el.value = Number.isFinite(val) ? String(val) : "Error";
+      } catch {
+        el.value = "Error";
+      }
+    }
+
+    /* Gate Check: Only ?paid=1 (or session/localStorage) unlocks 10th/12th picker */
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const paidFlag = params.get("paid") === "1" || Boolean(params.get("payment_id"));
+      if (paidFlag) {
+        try {
+          sessionStorage.setItem("snl_paid_ok", "1");
+          localStorage.setItem("snl_paid_ok", "1");
+        } catch (_) {}
+      }
+
+      let allowed = paidFlag;
+      try {
+        allowed = allowed || sessionStorage.getItem("snl_paid_ok") === "1" || localStorage.getItem("snl_paid_ok") === "1";
+      } catch (_) {}
+
+      if (!allowed) {
+        window.location.replace(RAZORPAY_LINK);
+        return;
+      }
+
+      const preName = params.get("name") || localStorage.getItem("snl_student_name") || "";
+      if (preName) document.getElementById("studentName").value = preName;
+
+      const preBatch = params.get("batch");
+      if (preBatch && (preBatch === "W2_MON" || preBatch === "W2_THU")) {
+        document.getElementById("batchCode").value = preBatch;
+      }
+
+      const preCls = params.get("cls");
+      if (preCls === "10th" || preCls === "12th") {
+        selectClassAndStart(preCls);
+        return;
+      }
+
+      document.getElementById("classPicker").classList.remove("hidden");
+    })();
+  </script>
+</body>
+</html>

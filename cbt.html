@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Narayani Lakshmi — Free Mock Test CBT Portal</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, system-ui, sans-serif; background: #eef2f7; color: #111827; }
+    #proctorBar {
+      display: none; background: #991b1b; color: #fff; padding: 10px 14px;
+      font-weight: 700; text-align: center; font-size: 13.5px; position: sticky; top: 0; z-index: 9999;
+    }
+    .nta-hdr {
+      background: #fff; border-bottom: 3px solid #1e3a8a; padding: 8px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-box {
+      width: 48px; height: 48px; border-radius: 6px; overflow: hidden;
+      border: 1px solid #cbd5e1; display: grid; place-items: center;
+      background: #0f172a; color: #fff; font-weight: 800; font-size: 9px; line-height: 1.1; text-align: center; padding: 2px;
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .nta-sub { background: #1e3a8a; color: #fff; padding: 6px 16px; font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .box { max-width: 980px; margin: 22px auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 22px; }
+    .login-card { max-width: 460px; margin: 26px auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 26px rgba(15,23,42,.08); }
+    .login-top { background: #0f172a; color: #fff; padding: 14px 18px; font-weight: 800; font-size: 16px; }
+    .login-body { padding: 18px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .field input, .field select { width: 100%; padding: 9px 10px; border: 1px solid #9ca3af; border-radius: 5px; font-size: 14px; }
+    .btn { border: 0; border-radius: 4px; padding: 9px 14px; font-weight: 700; cursor: pointer; font-size: 13px; text-decoration: none; display: inline-block; }
+    .b-blue { background: #1d4ed8; color: #fff; }
+    .b-green { background: #16a34a; color: #fff; }
+    .b-amber { background: #f59e0b; color: #111827; }
+    .b-gray { background: #e5e7eb; color: #111827; }
+    .b-red { background: #dc2626; color: #fff; }
+    .b-slate { background: #334155; color: #fff; }
+    .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; margin-bottom: 12px; }
+    .lg { display: flex; align-items: center; gap: 6px; }
+    .sq { width: 22px; height: 22px; border-radius: 4px; display: grid; place-items: center; font-weight: 700; font-size: 11px; color: #fff; border: 1px solid #9ca3af; }
+    .sq.nv { background: #f3f4f6; color: #111827; }
+    .sq.na { background: #dc2626; }
+    .sq.an { background: #16a34a; }
+    .sq.mr { background: #7c3aed; }
+    .sq.am { background: #4338ca; }
+    .exam-grid { max-width: 1240px; margin: 14px auto; padding: 0 12px; display: grid; grid-template-columns: 1fr 310px; gap: 12px; }
+    .cand { display: flex; gap: 10px; align-items: center; background: #fff; border: 1px solid #cbd5e1; padding: 10px; border-radius: 6px; margin-bottom: 10px; }
+    .cand-pic { width: 58px; height: 64px; border: 1px solid #9ca3af; background: #0f172a; color: #fff; display: grid; place-items: center; font-size: 9px; line-height: 1.1; text-align: center; font-weight: 700; overflow: hidden; padding: 2px; }
+    .cand-pic img { width: 100%; height: 100%; object-fit: cover; }
+    .pill { background: #1e3a8a; color: #fff; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 12px; }
+    .q-panel { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 16px; }
+    .opt { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 5px; margin-bottom: 8px; cursor: pointer; }
+    .pal-wrap { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; }
+    .pal { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-height: 310px; overflow: auto; }
+    .p { height: 34px; border: 1px solid #9ca3af; border-radius: 4px; font-weight: 700; cursor: pointer; font-size: 12px; }
+    .footer-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; padding-top: 12px; border-top: 1px solid #e5e7eb; }
+
+    /* Scientific Calculator Popup */
+    #calcModal {
+      display: none; position: fixed; right: 20px; top: 105px; width: 326px;
+      background: #0f172a; color: #fff; border: 2px solid #334155; border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.35); z-index: 9990; overflow: hidden;
+    }
+    .calc-hdr {
+      background: #1e293b; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center;
+      cursor: move; font-size: 13px; font-weight: 700; user-select: none;
+    }
+    .calc-scr {
+      width: 100%; border: 0; background: #020617; color: #38bdf8;
+      font-size: 20px; font-weight: 700; padding: 12px; text-align: right; outline: none;
+    }
+    .calc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 10px; }
+    .c-btn { border: 0; border-radius: 6px; padding: 9px 4px; font-size: 12.5px; font-weight: 700; cursor: pointer; background: #1e293b; color: #f8fafc; }
+    .c-btn:hover { background: #334155; }
+    .c-op { background: #1d4ed8; }
+    .c-eq { background: #16a34a; }
+    .c-clr { background: #dc2626; }
+
+    /* Official NTA-style Score Card */
+    .scorecard { max-width: 880px; margin: 22px auto; background: #fff; border: 2px solid #1e3a8a; border-radius: 10px; overflow: hidden; box-shadow: 0 14px 34px rgba(15,23,42,.12); }
+    .sc-top { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .sc-badge { background: #16a34a; color: #fff; padding: 12px 18px; border-radius: 10px; text-align: center; min-width: 145px; }
+    .sc-body { padding: 22px 24px; }
+    .sc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-size: 13.5px; }
+    .sc-stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 16px; }
+    .sc-stat { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; text-align: center; background: #fff; }
+    .sc-stat b { display: block; font-size: 19px; }
+    .rev { border: 1px solid #e5e7eb; border-left: 4px solid #16a34a; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; font-size: 13.5px; }
+    .rev.bad { border-left-color: #dc2626; background: #fef2f2; }
+    @media (max-width: 900px) { .exam-grid, .sc-grid, .sc-stats { grid-template-columns: 1fr; } }
+    @media print { .nta-hdr, .nta-sub, #proctorBar, #calcModal, .no-print { display: none !important; } }
+  </style>
+</head>
+<body>
+  <div id="proctorBar"></div>
+
+  <header class="nta-hdr">
+    <div class="brand">
+      <div class="logo-box">
+        <img src="logo.png" alt="Sri Narayani Lakshmi" onerror="this.style.display='none'; document.getElementById('hFb').style.display='block';" />
+        <span id="hFb" style="display:none;">Sri Narayani Lakshmi</span>
+      </div>
+      <div>
+        <div id="hdrTitle" style="font-weight:800; color:#1e3a8a;">Sri Narayani Lakshmi CBT Centre — Free Mock Test</div>
+        <div style="font-size:12px; color:#4b5563;">Sri Narayani Lakshmi Tuition Center • Tindivanam</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button id="calcToggleBtn" class="btn b-slate" style="display:none;" onclick="toggleCalc()">🧮 Calculator</button>
+      <a href="index.html" class="btn b-gray">Home</a>
+    </div>
+  </header>
+  <div class="nta-sub">
+    <span id="paperLabel">Paper: <b>Free Mock Test (+4 / -1)</b></span>
+    <span id="hdrTimer">Remaining Time: 03:00:00</span>
+  </div>
+
+  <!-- Step 1: Candidate Entry (No Login ID / Password) -->
+  <section class="login-card" id="stepLogin">
+    <div class="login-top">Free Mock Test — Candidate Entry</div>
+    <div class="login-body">
+      <div class="field">
+        <label>Select Exam</label>
+        <select id="examSel" onchange="applyExamPreset()">
+          <option value="JEE">JEE-Main Free Mock Test (180 min • +4 / -1)</option>
+          <option value="NEET">NEET Free Mock Test (200 min • +4 / -1)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Batch Year</label>
+        <select id="yearSel">
+          <option value="2025">2025</option>
+          <option value="2026">2026</option>
+          <option value="2027" selected>2027</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Candidate Name</label>
+        <input id="candName" type="text" placeholder="Enter student name" />
+      </div>
+      <div class="field">
+        <label>Class</label>
+        <select id="candClass">
+          <option value="12">Class 12</option>
+          <option value="Dropper">Dropper</option>
+        </select>
+      </div>
+      <button type="button" class="btn b-blue" style="width:100%;" onclick="proceedToInstructions()">PROCEED TO FREE MOCK TEST →</button>
+    </div>
+  </section>
+
+  <!-- Step 2: Instructions -->
+  <section class="box" id="stepInst" style="display:none;">
+    <h2 style="margin:0 0 10px;">FREE MOCK TEST INSTRUCTIONS</h2>
+    <p id="instText" style="font-size:14px; color:#374151;">Marking Scheme: +4 for Correct, -1 for Wrong, 0 for Unanswered. Exam opens in Full-Screen; 3 tab/screen violations auto-submit.</p>
+    <div class="legend">
+      <div class="lg"><span class="sq nv">1</span> Not Visited</div>
+      <div class="lg"><span class="sq na">2</span> Not Answered</div>
+      <div class="lg"><span class="sq an">3</span> Answered</div>
+      <div class="lg"><span class="sq mr">4</span> Marked for Review</div>
+      <div class="lg"><span class="sq am">5</span> Answered &amp; Marked for Review (Evaluated)</div>
+    </div>
+    <label style="display:flex; gap:8px; align-items:center; font-size:13.5px; margin:14px 0;">
+      <input type="checkbox" id="agreeChk" /> I have read and understood the instructions.
+    </label>
+    <button class="btn b-green" onclick="startExam()">START FREE MOCK TEST (FULL-SCREEN)</button>
+  </section>
+
+  <!-- Scientific Calculator -->
+  <div id="calcModal">
+    <div class="calc-hdr" id="calcDragHandle">
+      <span>Scientific Calculator</span>
+      <button type="button" onclick="toggleCalc()" style="background:#dc2626;color:#fff;border:0;border-radius:4px;padding:2px 8px;cursor:pointer;font-weight:700;">✕</button>
+    </div>
+    <input id="calcScreen" class="calc-scr" type="text" value="0" readonly />
+    <div class="calc-grid">
+      <button class="c-btn c-op" onclick="calcFn('sin')">sin</button>
+      <button class="c-btn c-op" onclick="calcFn('cos')">cos</button>
+      <button class="c-btn c-op" onclick="calcFn('tan')">tan</button>
+      <button class="c-btn c-op" onclick="calcFn('log')">log</button>
+      <button class="c-btn c-clr" onclick="calcClear()">C</button>
+
+      <button class="c-btn c-op" onclick="calcFn('ln')">ln</button>
+      <button class="c-btn c-op" onclick="calcFn('sqrt')">√</button>
+      <button class="c-btn c-op" onclick="calcFn('sq')">x²</button>
+      <button class="c-btn c-op" onclick="calcAdd('**')">xʸ</button>
+      <button class="c-btn c-op" onclick="calcBack()">DEL</button>
+
+      <button class="c-btn" onclick="calcAdd('7')">7</button>
+      <button class="c-btn" onclick="calcAdd('8')">8</button>
+      <button class="c-btn" onclick="calcAdd('9')">9</button>
+      <button class="c-btn c-op" onclick="calcAdd('(')">(</button>
+      <button class="c-btn c-op" onclick="calcAdd(')')">)</button>
+
+      <button class="c-btn" onclick="calcAdd('4')">4</button>
+      <button class="c-btn" onclick="calcAdd('5')">5</button>
+      <button class="c-btn" onclick="calcAdd('6')">6</button>
+      <button class="c-btn c-op" onclick="calcAdd('*')">×</button>
+      <button class="c-btn c-op" onclick="calcAdd('/')">÷</button>
+
+      <button class="c-btn" onclick="calcAdd('1')">1</button>
+      <button class="c-btn" onclick="calcAdd('2')">2</button>
+      <button class="c-btn" onclick="calcAdd('3')">3</button>
+      <button class="c-btn c-op" onclick="calcAdd('+')">+</button>
+      <button class="c-btn c-op" onclick="calcAdd('-')">−</button>
+
+      <button class="c-btn" onclick="calcAdd('0')">0</button>
+      <button class="c-btn" onclick="calcAdd('.')">.</button>
+      <button class="c-btn c-op" onclick="calcAdd(String(Math.PI))">π</button>
+      <button class="c-btn c-op" onclick="calcAdd(String(Math.E))">e</button>
+      <button class="c-btn c-eq" onclick="calcEval()">=</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Exam Screen -->
+  <main class="exam-grid" id="stepExam" style="display:none;">
+    <section class="q-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e5e7eb; padding-bottom:8px; margin-bottom:12px;">
+        <strong id="qTitle">Question 1:</strong>
+        <span class="pill">Marking: +4 / -1</span>
+      </div>
+      <div id="qText" style="font-size:16px; margin-bottom:14px;"></div>
+      <div id="qOpts"></div>
+      <div class="footer-bar">
+        <button class="btn b-green" onclick="saveAndNext()">SAVE &amp; NEXT</button>
+        <button class="btn b-gray" onclick="clearAns()">CLEAR</button>
+        <button class="btn b-amber" onclick="saveAndMark()">SAVE &amp; MARK FOR REVIEW</button>
+        <button class="btn b-blue" onclick="markOnlyNext()">MARK FOR REVIEW &amp; NEXT</button>
+        <button class="btn b-red" style="margin-left:auto;" onclick="submitExam()">SUBMIT</button>
+      </div>
+    </section>
+
+    <aside>
+      <div class="cand">
+        <div class="cand-pic">
+          <img src="logo.png" alt="Sri Narayani Lakshmi" onerror="this.style.display='none'; this.parentNode.textContent='Sri Narayani Lakshmi';" />
+        </div>
+        <div style="font-size:12px; line-height:1.45;">
+          <div>Name: <b id="cNameDisp">Guest</b></div>
+          <div>Exam: <b id="cExamDisp">JEE-Main</b></div>
+          <div>Time Left: <span class="pill" id="sideTimer">03:00:00</span></div>
+        </div>
+      </div>
+      <div class="pal-wrap">
+        <div class="legend">
+          <div class="lg"><span class="sq nv" id="cntNV">0</span> Not Visited</div>
+          <div class="lg"><span class="sq na" id="cntNA">0</span> Not Answered</div>
+          <div class="lg"><span class="sq an" id="cntAN">0</span> Answered</div>
+          <div class="lg"><span class="sq mr" id="cntMR">0</span> Review</div>
+          <div class="lg"><span class="sq am" id="cntAM">0</span> Ans+Rev</div>
+        </div>
+        <div class="pal" id="palette"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Step 4: Official Scorecard + Feedback -->
+  <section class="scorecard" id="stepResult" style="display:none;">
+    <div class="sc-top">
+      <div>
+        <div style="font-size:12px; color:#93c5fd; font-weight:700;">SRI NARAYANI LAKSHMI TUITION CENTER • TINDIVANAM</div>
+        <h2 id="scTitle" style="margin:2px 0;">Free Mock Test Score Card</h2>
+        <div id="scMeta" style="font-size:13px;"></div>
+      </div>
+      <div class="sc-badge">
+        <div style="font-size:24px; font-weight:800;" id="scMarks">0 / 0</div>
+        <div style="font-size:12px;" id="scPct">0% • GRADE</div>
+      </div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-grid">
+        <div><b>Candidate Name:</b> <span id="scName">-</span></div>
+        <div><b>Class / Exam / Year:</b> <span id="scExam">-</span></div>
+        <div><b>Date &amp; Time:</b> <span id="scDate">-</span></div>
+        <div><b>Proctor Status:</b> <span id="scProctor">-</span></div>
+      </div>
+      <div class="sc-stats">
+        <div class="sc-stat"><span>Correct (+4)</span><b id="stC" style="color:#16a34a;">0</b></div>
+        <div class="sc-stat"><span>Wrong (-1)</span><b id="stW" style="color:#dc2626;">0</b></div>
+        <div class="sc-stat"><span>Skipped (0)</span><b id="stS" style="color:#334155;">0</b></div>
+        <div class="sc-stat"><span>Net Marks</span><b id="stM" style="color:#1d4ed8;">0</b></div>
+        <div class="sc-stat"><span>Warnings</span><b id="stV" style="color:#b45309;">0</b></div>
+      </div>
+      <div id="scReview"></div>
+      <div class="no-print" style="margin:14px 0;">
+        <button class="btn b-green" onclick="window.print()">🖨 Print / Download Score Card</button>
+      </div>
+      <div class="no-print" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:14px;">
+        <strong>Student Feedback Upload</strong>
+        <select id="fbRating" style="width:100%; padding:8px; margin-top:8px;">
+          <option value="5">⭐⭐⭐⭐⭐ Excellent (5/5)</option>
+          <option value="4">⭐⭐⭐⭐ Good (4/5)</option>
+          <option value="3">⭐⭐⭐ Average (3/5)</option>
+        </select>
+        <textarea id="fbComment" rows="2" placeholder="கருத்து எழுதுங்க..." style="width:100%; padding:8px; margin-top:8px;"></textarea>
+        <div style="margin-top:8px; display:flex; gap:8px;">
+          <button class="btn b-blue" onclick="sendFeedback()">Submit Feedback</button>
+          <a href="index.html" class="btn b-gray">Return Home</a>
+        </div>
+        <div id="fbMsg" style="margin-top:8px; font-weight:700; color:#15803d;"></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const SNL_EXEC_URL = "https://script.google.com/macros/s/AKfycbyrH0vsSkROpKXSkdXjiqLTyvt2Jh8mSPNiHtkwBaW2wXAbafiWO6GZ2nJLvmbgHlBl/exec";
+    const MAX_VIOLATIONS = 3;
+    const POS_MARK = 4, NEG_MARK = -1;
+
+    const PRESETS = {
+      JEE: {
+        label: "JEE-Main", totalSec: 180 * 60,
+        questions: [
+          { q: "Hybridisation of central atom in SF6 is:", opts: ["sp3", "sp3d", "sp3d2", "dsp2"], ans: 2 },
+          { q: "SI unit of electric flux is:", opts: ["N·m²/C", "N/C", "V/m", "C/m²"], ans: 0 },
+          { q: "Derivative of sin(2x) with respect to x is:", opts: ["cos(2x)", "2cos(2x)", "-2cos(2x)", "sin(x)"], ans: 1 }
+        ]
+      },
+      NEET: {
+        label: "NEET (UG)", totalSec: 200 * 60,
+        questions: [
+          { q: "Powerhouse of the cell is:", opts: ["Ribosome", "Mitochondria", "Golgi body", "Lysosome"], ans: 1 },
+          { q: "Which organelle is the site of photosynthesis?", opts: ["Chloroplast", "Nucleus", "Vacuole", "Centrosome"], ans: 0 },
+          { q: "Basic structural unit of kidney is:", opts: ["Neuron", "Alveoli", "Nephron", "Axon"], ans: 2 }
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const urlExam = (params.get("exam") || "JEE").toUpperCase();
+    let TRACK = PRESETS[urlExam] ? urlExam : "JEE";
+    examSel.value = TRACK;
+
+    let studentName = (params.get("name") || localStorage.getItem("snl_student_name") || "Guest").trim();
+    let studentClass = params.get("class") || localStorage.getItem("snl_student_class") || "12";
+    let examYear = yearSel.value;
+    candName.value = studentName === "Guest" ? "" : studentName;
+    candClass.value = studentClass;
+
+    let QUESTIONS = PRESETS[TRACK].questions.map(q => ({ ...q }));
+    let idx = 0, answers = {}, review = {}, visited = { 0: true }, submitted = false, violations = 0, timerId = null;
+    let totalLeft = PRESETS[TRACK].totalSec;
+    let lastMarks = 0, lastMaxMarks = QUESTIONS.length * POS_MARK;
+
+    function proceedToInstructions() {
+      studentName = (candName.value || "Guest").trim();
+      studentClass = candClass.value;
+      examYear = yearSel.value;
+      localStorage.setItem("snl_student_name", studentName);
+      localStorage.setItem("snl_student_class", studentClass);
+      stepLogin.style.display = "none";
+      stepInst.style.display = "block";
+    }
+
+    // Scientific Calculator
+    let calcExpr = "";
+    function toggleCalc() { calcModal.style.display = calcModal.style.display === "block" ? "none" : "block"; }
+    function calcAdd(v) { calcExpr += v; calcScreen.value = calcExpr || "0"; }
+    function calcClear() { calcExpr = ""; calcScreen.value = "0"; }
+    function calcBack() { calcExpr = calcExpr.slice(0, -1); calcScreen.value = calcExpr || "0"; }
+    function calcEval() {
+      try { const val = Function('"use strict"; return (' + (calcExpr || "0") + ")")(); calcExpr = String(Number.isFinite(val) ? +val.toFixed(8) : "Error"); calcScreen.value = calcExpr; }
+      catch (e) { calcScreen.value = "Error"; calcExpr = ""; }
+    }
+    function calcFn(fn) {
+      calcEval(); const x = Number(calcScreen.value); if (!Number.isFinite(x)) return;
+      const rad = (x * Math.PI) / 180;
+      const map = { sin: Math.sin(rad), cos: Math.cos(rad), tan: Math.tan(rad), log: Math.log10(x), ln: Math.log(x), sqrt: Math.sqrt(x), sq: x * x };
+      calcExpr = String(Number.isFinite(map[fn]) ? +map[fn].toFixed(8) : "Error");
+      calcScreen.value = calcExpr;
+    }
+    (function enableCalcDrag() {
+      const box = calcModal, handle = calcDragHandle; let dragging = false, ox = 0, oy = 0;
+      handle.addEventListener("mousedown", e => { dragging = true; const r = box.getBoundingClientRect(); ox = e.clientX - r.left; oy = e.clientY - r.top; });
+      document.addEventListener("mousemove", e => { if (!dragging) return; box.style.left = Math.max(8, e.clientX - ox) + "px"; box.style.top = Math.max(8, e.clientY - oy) + "px"; box.style.right = "auto"; });
+      document.addEventListener("mouseup", () => { dragging = false; });
+    })();
+
+    function showWarn(msg) { proctorBar.style.display = "block"; proctorBar.textContent = msg; }
+    function enterFullScreen() { const el = document.documentElement; if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(() => {}); }
+    function hitViolation(reason) {
+      if (submitted || stepExam.style.display === "none") return;
+      violations++;
+      if (violations >= MAX_VIOLATIONS) { showWarn(`🚫 Auto-Submitted (${reason} — ${violations}/${MAX_VIOLATIONS})`); submitExam(); }
+      else { showWarn(`⚠️ Warning ${violations}/${MAX_VIOLATIONS}: ${reason}`); }
+    }
+    document.addEventListener("visibilitychange", () => { if (document.hidden) hitViolation("Tab switch / minimized"); });
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) hitViolation("Exited Full-Screen"); });
+    document.addEventListener("contextmenu", e => { if (!submitted && stepExam.style.display !== "none") e.preventDefault(); });
+
+    function applyExamPreset() {
+      TRACK = examSel.value;
+      const p = PRESETS[TRACK];
+      QUESTIONS = p.questions.map(q => ({ ...q }));
+      idx = 0; answers = {}; review = {}; visited = { 0: true };
+      totalLeft = p.totalSec;
+      hdrTitle.textContent = `Sri Narayani Lakshmi CBT Centre — ${p.label} Free Mock Test`;
+      paperLabel.innerHTML = `Paper: <b>${p.label} Free Mock Test (+4 / -1)</b>`;
+      cExamDisp.textContent = `${p.label} Mock`;
+      scTitle.textContent = `${p.label} Free Mock Test Score Card`;
+      instText.textContent = `${p.label} Free Mock Test Marking Scheme: +4 for Correct, -1 for Wrong, 0 for Unanswered. Exam opens in Full-Screen; 3 tab/screen violations auto-submit.`;
+      updateTimers();
+    }
+    applyExamPreset();
+
+    function fmtHMS(s) {
+      const h = String(Math.floor(s / 3600)).padStart(2, "0");
+      const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+      const sec = String(s % 60).padStart(2, "0");
+      return `${h}:${m}:${sec}`;
+    }
+    function startExam() {
+      if (!agreeChk.checked) { alert("Please tick instructions checkbox."); return; }
+      enterFullScreen();
+      stepInst.style.display = "none";
+      stepExam.style.display = "grid";
+      calcToggleBtn.style.display = "inline-block";
+      cNameDisp.textContent = studentName;
+      loadQuestionsFromSheet();
+      renderQ();
+      timerId = setInterval(() => {
+        if (submitted) return;
+        if (totalLeft > 0) totalLeft--;
+        updateTimers();
+        if (totalLeft === 0) submitExam();
+      }, 1000);
+    }
+    function updateTimers() {
+      const t = fmtHMS(Math.max(0, totalLeft));
+      hdrTimer.textContent = `Remaining Time: ${t}`;
+      sideTimer.textContent = t;
+    }
+    function renderQ() {
+      const item = QUESTIONS[idx]; visited[idx] = true;
+      qTitle.textContent = `Question ${idx + 1}:`; qText.textContent = item.q;
+      qOpts.innerHTML = item.opts.map((o, i) => `<label class="opt"><input type="radio" name="opt" ${answers[idx]===i?"checked":""} onchange="answers[${idx}]=${i};renderPalette();"> ${i+1}. ${o}</label>`).join("");
+      updateTimers(); renderPalette();
+    }
+    function statusOf(i) {
+      const a = answers[i] !== undefined, r = !!review[i];
+      if (a && r) return "am"; if (r) return "mr"; if (a) return "an"; if (visited[i]) return "na"; return "nv";
+    }
+    function renderPalette() {
+      let nv=0, na=0, an=0, mr=0, am=0;
+      palette.innerHTML = QUESTIONS.map((_, i) => {
+        const st = statusOf(i);
+        if (st==="nv") nv++; else if (st==="na") na++; else if (st==="an") an++; else if (st==="mr") mr++; else am++;
+        return `<button class="p sq ${st}" onclick="idx=${i};renderQ();">${i+1}</button>`;
+      }).join("");
+      cntNV.textContent=nv; cntNA.textContent=na; cntAN.textContent=an; cntMR.textContent=mr; cntAM.textContent=am;
+    }
+    function saveAndNext() { if (idx < QUESTIONS.length-1) { idx++; renderQ(); } }
+    function clearAns() { delete answers[idx]; renderQ(); }
+    function saveAndMark() { review[idx] = true; saveAndNext(); }
+    function markOnlyNext() { delete answers[idx]; review[idx] = true; saveAndNext(); }
+
+    async function postSheet(payload) {
+      if (!SNL_EXEC_URL || SNL_EXEC_URL.includes("YOUR_APPS_SCRIPT_EXEC_URL_HERE")) return false;
+      try { await fetch(SNL_EXEC_URL, { method:"POST", mode:"no-cors", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload) }); return true; } catch (e) { return false; }
+    }
+
+    async function submitExam() {
+      if (submitted) return;
+      submitted = true; clearInterval(timerId);
+      calcModal.style.display = "none"; calcToggleBtn.style.display = "none";
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      let c=0, w=0, s=0;
+      const revHtml = QUESTIONS.map((q, i) => {
+        const p = answers[i];
+        if (p === undefined) { s++; return `<div class="rev bad"><b>Q${i+1}:</b> ${q.q}<br/>Your: <b>Not Answered (0)</b> | Correct: <b>${q.opts[q.ans]}</b></div>`; }
+        if (p === q.ans) { c++; return `<div class="rev"><b>Q${i+1}:</b> ${q.q}<br/>Your: <b>${q.opts[p]} (+4)</b> | Correct: <b>${q.opts[q.ans]}</b></div>`; }
+        w++; return `<div class="rev bad"><b>Q${i+1}:</b> ${q.q}<br/>Your: <b>${q.opts[p]} (-1)</b> | Correct: <b>${q.opts[q.ans]}</b></div>`;
+      }).join("");
+      const netMarks = (c * POS_MARK) + (w * NEG_MARK);
+      const maxMarks = QUESTIONS.length * POS_MARK;
+      lastMarks = netMarks; lastMaxMarks = maxMarks;
+      const pct = maxMarks > 0 ? Math.max(0, Math.round((netMarks / maxMarks) * 100)) : 0;
+      const grade = pct>=80?"DISTINCTION":pct>=50?"GOOD":"PRACTICE";
+      const nowStr = new Date().toLocaleString("en-IN", { dateStyle:"medium", timeStyle:"short" });
+      stepExam.style.display = "none"; stepResult.style.display = "block";
+      scMeta.textContent = `${PRESETS[TRACK].label} Free Mock Test (${examYear} • NTA +4 / -1)`;
+      scName.textContent = studentName; scExam.textContent = `Class ${studentClass} • ${TRACK} • ${examYear} • MOCK`;
+      scDate.textContent = nowStr; scProctor.textContent = violations >= MAX_VIOLATIONS ? "Auto-Submitted" : "Cleared";
+      scMarks.textContent = `${netMarks} / ${maxMarks}`; scPct.textContent = `${pct}% • ${grade}`;
+      stC.textContent = c; stW.textContent = w; stS.textContent = s; stM.textContent = netMarks; stV.textContent = violations;
+      scReview.innerHTML = revHtml;
+      await postSheet({
+        action:"saveResult", student_name:studentName, class:studentClass,
+        exam_mode:`${TRACK}_${examYear}_MOCK`, score:netMarks, total:maxMarks,
+        correct:c, wrong:w, skipped:s, percentage:pct, grade,
+        violations, auto_submitted_by_proctor:violations>=MAX_VIOLATIONS,
+        submitted_at:new Date().toISOString()
+      });
+    }
+
+    async function sendFeedback() {
+      const rating = fbRating.value, feedback = fbComment.value.trim();
+      if (!feedback) { fbMsg.textContent = "கருத்து எழுதுங்க."; return; }
+      const ok = await postSheet({
+        action:"saveFeedback", student_name:studentName, class:studentClass,
+        exam_mode:`${TRACK}_${examYear}_MOCK`, score:`${lastMarks}/${lastMaxMarks}`,
+        rating, feedback, submitted_at:new Date().toISOString()
+      });
+      fbMsg.textContent = ok ? "✅ Feedback sent to Sheet!" : "✅ Saved locally.";
+      fbComment.value = "";
+    }
+
+    async function loadQuestionsFromSheet() {
+      if (!SNL_EXEC_URL || SNL_EXEC_URL.includes("YOUR_APPS_SCRIPT_EXEC_URL_HERE")) return;
+      try {
+        const sep = SNL_EXEC_URL.includes("?") ? "&" : "?";
+        const r = await fetch(`${SNL_EXEC_URL}${sep}action=questions&track=${TRACK}&_t=${Date.now()}`, { cache:"no-store" });
+        const d = await r.json();
+        if (d && d.ok && Array.isArray(d.questions) && d.questions.length) {
+          QUESTIONS = d.questions.map(q => ({ ...q }));
+          idx = 0; answers = {}; review = {}; visited = { 0: true }; totalLeft = PRESETS[TRACK].totalSec;
+          renderQ();
+        }
+      } catch (e) {}
+    }
+  </script>
+</body>
+</html>

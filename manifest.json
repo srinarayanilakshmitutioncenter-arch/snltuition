@@ -1,0 +1,12 @@
+{
+  "name": "Sri Narayani Lakshmi Tuition Center",
+  "short_name": "SNL Tuition",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1a3a6b",
+  "theme_color": "#1a3a6b",
+  "icons": [
+    { "src": "logo.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

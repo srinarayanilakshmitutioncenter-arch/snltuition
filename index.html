@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ஸ்ரீ நாராயணி லட்சுமி டியூஷன் சென்டர் | Tindivanam</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f2952" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&family=Noto+Serif+Tamil:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --primary: #0f2952;
+      --primary-light: #1e4684;
+      --blue: #1d4ed8;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --border: #dce4f0;
+      --text: #111827;
+      --muted: #4b5563;
+      --whatsapp: #25d366;
+      --font-ui: 'Noto Sans Tamil', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-kural: 'Noto Serif Tamil', 'Noto Sans Tamil', Georgia, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-ui);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.22);
+      border-bottom: 2.5px solid var(--accent);
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .logo-wrap {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .logo-wrap img, .logo-wrap svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand h1 { font-size: clamp(1.06rem, 2.2vw, 1.46rem); font-weight: 800; line-height: 1.25; }
+    .brand p { font-size: 0.78rem; color: #dbeafe; margin-top: 2px; }
+
+    .header-right-pack {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .live-clock-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(253, 230, 138, 0.45);
+      padding: 5px 11px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .live-clock-time { font-size: 0.84rem; font-weight: 800; color: #fde68a; white-space: nowrap; }
+    .live-clock-sub { font-size: 0.72rem; color: #dbeafe; font-weight: 600; white-space: nowrap; }
+
+    .nav-links { display: flex; gap: 10px; font-size: 0.85rem; flex-wrap: wrap; align-items: center; }
+    .nav-links a { color: #fff; text-decoration: none; opacity: 0.95; font-weight: 600; white-space: nowrap; }
+    .nav-links a:hover { color: #fde68a; }
+    .nav-links a.nav-cta {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .ticker-bar {
+      background: #0b1d3a;
+      color: #fff;
+      padding: 8px 14px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .ticker-inner {
+      max-width: 1120px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .ticker-badge {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .ticker-viewport { flex: 1; min-width: 120px; overflow: hidden; cursor: pointer; }
+    .ticker-marquee {
+      display: inline-block;
+      white-space: nowrap;
+      padding-left: 100%;
+      font-size: 0.88rem;
+      font-weight: 600;
+      animation: snlTickerScroll 18s linear infinite;
+    }
+    .ticker-viewport:hover .ticker-marquee { animation-play-state: paused; }
+    @keyframes snlTickerScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+    .ticker-apply-btn {
+      background: #ea580c;
+      color: #fff;
+      border: none;
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 36px 16px 56px;
+    }
+    .hero-inner { max-width: 920px; margin: auto; }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid var(--accent);
+      color: #fef3c7;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero h2 { font-size: clamp(1.65rem, 3.8vw, 2.55rem); font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+    .hero .sub-en { font-size: 1.05rem; color: #fde68a; font-weight: 700; margin-bottom: 8px; }
+    .hero p { font-size: 0.96rem; color: #e2e8f0; max-width: 740px; margin: 0 auto 20px; }
+
+    .btn-group { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); opacity: 0.96; }
+    .btn-accent { background: var(--accent); color: #0f172a; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-navy { background: var(--primary); color: #fff; }
+    .btn-outline { border: 1.5px solid rgba(255, 255, 255, 0.85); color: #fff; background: rgba(255, 255, 255, 0.08); }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
+
+    .container { max-width: 1120px; margin: -28px auto 48px; padding: 0 14px; }
+    section { margin-bottom: 22px; }
+    .section-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-left: 11px;
+      border-left: 5px solid var(--accent);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+    }
+    .card h3 { color: var(--primary); font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 10px; }
+
+    .kural-box {
+      background: linear-gradient(135deg, #fffdf7 0%, #fef3c7 100%);
+      border: 1.5px solid #f59e0b;
+      border-left: 7px solid var(--accent-dark);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 26px rgba(180, 83, 9, 0.12);
+    }
+    .valluvar-img {
+      width: 96px;
+      height: 96px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 3px solid var(--accent-dark);
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .kural-text { flex: 1; min-width: 240px; }
+    .kural-badge {
+      display: inline-block;
+      background: #fef9c3;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .kural-highlight {
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 6px 0 10px;
+    }
+    .kural-verse {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: var(--font-kural);
+      font-size: clamp(1.12rem, 2.3vw, 1.5rem);
+      font-weight: 700;
+      line-height: 1.65;
+      color: #451a03;
+    }
+    .kural-line-2 { padding-left: 22px; color: #92400e; }
+    .kural-en { color: #374151; font-size: 0.9rem; margin-bottom: 4px; font-weight: 500; }
+    .kural-meaning { color: #1f2937; font-size: 0.94rem; margin-bottom: 8px; }
+
+    .snl-live-wrap { margin-top: 16px; }
+    .snl-live-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 12px;
+      padding-left: 11px;
+      border-left: 5px solid var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .snl-dual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 720px) { .snl-dual-grid { grid-template-columns: 1fr; } }
+    .snl-media-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+    .snl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .snl-badge-live { background: #fee2e2; color: #b91c1c; }
+    .snl-badge-yt { background: #e0e7ff; color: #1e40af; }
+    .snl-card-title { margin: 0; font-size: 1.04rem; font-weight: 800; color: var(--primary); }
+    .snl-card-desc { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+    .snl-video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .snl-video-wrap iframe,
+    .snl-video-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .snl-video-poster {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #fff;
+      text-align: center;
+      padding: 14px;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+    }
+    .snl-play-pill {
+      background: rgba(220, 38, 38, 0.94);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .snl-card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-decoration: none;
+      width: fit-content;
+      margin-top: 2px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .snl-card-btn:hover { transform: translateY(-2px); opacity: 0.95; }
+    .snl-btn-gold { background: var(--accent-dark); color: #fff; }
+    .snl-btn-navy { background: var(--primary); color: #fff; }
+
+    .snl-countdown-bar { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+    .snl-cd-card {
+      flex: 1;
+      min-width: 200px;
+      background: #0f2952;
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .snl-cd-label { font-size: 0.84rem; font-weight: 600; color: #e2e8f0; }
+    .snl-cd-days { font-size: 0.96rem; font-weight: 800; color: #fbbf24; white-space: nowrap; }
+
+    .snl-tt-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 14px; }
+    .snl-tt-summary { cursor: pointer; font-weight: 700; color: #0f172a; list-style: none; font-size: 0.9rem; }
+    .snl-tt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .snl-tt-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+    .snl-tt-card h4 { margin: 0 0 6px; color: var(--primary); font-size: 0.96rem; }
+    .snl-tt-card ul { margin: 0; padding-left: 18px; font-size: 0.86rem; line-height: 1.7; color: #334155; }
+
+    .study-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+    @media (max-width: 640px) { .study-grid { grid-template-columns: 1fr; } }
+    .study-box { background: #f8fafc; border: 1px solid #dbe3f0; border-radius: 12px; padding: 15px 16px; }
+    .study-box.s10 { border-left: 5px solid var(--blue); }
+    .study-box.s12 { border-left: 5px solid var(--accent-dark); }
+    .study-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .study-head strong { color: var(--primary); font-size: 1rem; }
+    .coming-badge {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .study-box p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+
+    .faculty-wrap {
+      background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(15, 41, 82, 0.06);
+    }
+    .faculty-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+    @media (max-width: 860px) { .faculty-grid { grid-template-columns: 1fr; } }
+    .faculty-card {
+      background: #fff;
+      border: 1px solid #dbe4f0;
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .faculty-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      background: #0f2952;
+      color: #fde68a;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid var(--accent);
+    }
+    .faculty-name { font-size: 1.08rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+    .faculty-qual {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .faculty-sub { font-size: 0.9rem; font-weight: 700; color: var(--blue); margin-bottom: 5px; }
+    .faculty-note { font-size: 0.85rem; color: var(--muted); }
+
+    .portal-box {
+      background: #fff;
+      border-left: 5px solid var(--blue);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .notice-pill { background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; padding: 6px 12px; border-radius: 9px; font-size: 0.8rem; font-weight: 800; }
+    .rules-banner { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; padding: 9px 13px; border-radius: 10px; font-size: 0.9rem; font-weight: 700; margin-bottom: 12px; }
+    .papers-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .filter-select { padding: 8px 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: var(--primary); font-weight: 700; font-size: 0.88rem; }
+    .class-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .tab-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: var(--primary); font-weight: 700; cursor: pointer; font-size: 0.84rem; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .paper-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .paper-item { border: 1px solid #e5e7eb; border-radius: 10px; padding: 13px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .tag { display: inline-block; background: #eff6ff; color: var(--primary); font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; margin-right: 5px; margin-bottom: 5px; }
+    .small-link { font-size: 0.88rem; font-weight: 700; color: var(--blue); text-decoration: none; }
+    .status-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+    .cbt-launcher { border: 1px dashed #93c5fd; background: #f8fafc; border-radius: 12px; padding: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .feedback-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+    .auth-box { border: 1px solid #dbeafe; border-radius: 12px; padding: 16px; background: #f8fafc; width: 100%; }
+    .auth-box h3 { color: var(--primary); font-size: 1.04rem; margin-bottom: 10px; }
+    .auth-input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; margin-bottom: 10px; background: #fff; }
+    .auth-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .snl-mascot {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 950;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      max-width: calc(100vw - 32px);
+    }
+    .snl-bubble {
+      background: #ffffff;
+      color: var(--primary);
+      border: 2px solid var(--blue);
+      border-radius: 14px 14px 2px 14px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(15, 41, 82, 0.2);
+      max-width: 225px;
+      line-height: 1.35;
+    }
+    .snl-bubble-actions { margin-top: 6px; display: flex; gap: 6px; align-items: center; }
+    .snl-bubble-btn {
+      background: var(--accent-dark);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .snl-close-btn { background: transparent; border: none; color: #64748b; font-size: 0.88rem; cursor: pointer; margin-left: auto; }
+    .snl-teacher-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      background: linear-gradient(180deg, #eff6ff, #dbeafe);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: snlWalkBob 2.3s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes snlWalkBob {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      50% { transform: translateY(-6px) translateX(-3px); }
+    }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 999; align-items: center; justify-content: center; padding: 14px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #fff; color: var(--text); width: 100%; max-width: 430px; border-radius: 14px; padding: 20px; position: relative; }
+    .modal-close { position: absolute; top: 10px; right: 14px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--muted); }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 4px; color: var(--primary); }
+    .form-group input, .form-group select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; }
+
+    footer { background: #0b1d3a; color: #cbd5e1; text-align: center; padding: 22px 14px 96px; font-size: 0.86rem; }
+    footer strong { color: #fff; }
+
+    @media (max-width: 780px) {
+      .nav-links, .live-clock-box { display: none; }
+      .auth-row-2 { grid-template-columns: 1fr; }
+      .kural-line-2 { padding-left: 12px; }
+      .hero .btn-group .btn { width: 100%; }
+      .snl-bubble { max-width: 185px; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand-row">
+        <div class="logo-wrap" aria-label="Sri Narayani Lakshmi Tuition Center Logo">
+          <img src="logo.png" alt="SNL Logo" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="100" rx="18" fill="#0f2952" />
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#f59e0b" stroke-width="5" />
+            <text x="50" y="58" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800">SNL</text>
+          </svg>
+        </div>
+        <div class="brand">
+          <h1>ஸ்ரீ நாராயணி லட்சுமி டியூஷன் சென்டர்</h1>
+          <p>Sri Narayani Lakshmi Tuition Center • Tindivanam, Tamil Nadu</p>
+        </div>
+      </div>
+
+      <div class="header-right-pack">
+        <nav class="nav-links">
+          <a href="#live-classes">Live Class</a>
+          <a href="#daily-cbt">Daily Free CBT</a>
+          <a href="paid-cbt.html" class="nav-cta">Weekly Paid CBT</a>
+          <a href="cbt.html?exam=JEE" onclick="openCbtPortal(event, 'JEE')">JEE Portal</a>
+          <a href="cbt.html?exam=NEET" onclick="openCbtPortal(event, 'NEET')">NEET Portal</a>
+          <a href="#faculty">Faculty</a>
+          <a href="#papers">Papers</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="live-clock-box" aria-live="polite">
+          <span class="live-clock-time" id="snlClockTime">--:--:--</span>
+          <span class="live-clock-sub" id="snlClockDate">50Q CBT • Mon &amp; Thu</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker-bar">
+    <div class="ticker-inner">
+      <button type="button" class="ticker-badge" id="tickerBadge" onclick="openAdmissionModal()">ADMISSIONS OPEN</button>
+      <div class="ticker-viewport" onclick="openAdmissionModal()">
+        <span class="ticker-marquee" id="tickerMessage">
+          சேர்க்கை தொடங்கியது! 12ஆம் வகுப்பு சிறப்பு வகுப்புகள் &amp; NEET / JEE பயிற்சி — விண்ணப்பிக்க இங்கே தட்டவும்!
+        </span>
+      </div>
+      <button type="button" class="ticker-apply-btn" id="tickerApplyBtn" onclick="openAdmissionModal()">Apply Now →</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <span class="badge">✨ Admissions Open • Class 9–12 &amp; NEET / JEE</span>
+      <div class="sub-en">Clarity in Learning, Confidence in Exams</div>
+      <h2>கல்வியில் தெளிவு, தேர்வில் வெற்றி!</h2>
+      <p>
+        Daily Free Practice in separate CBT portal, Weekly Paid CBT for Class 10 &amp; 12, unified JEE &amp; NEET NTA mock portal, and instant Scorecard saved to Master Sheet.
+      </p>
+      <div class="btn-group">
+        <a href="#daily-cbt" class="btn btn-outline">🧠 Daily Free Practice</a>
+        <a href="paid-cbt.html" class="btn btn-accent">💳 Weekly Paid CBT</a>
+        <a href="cbt.html?exam=JEE" class="btn btn-outline" onclick="openCbtPortal(event, 'JEE')">⚡ JEE Portal</a>
+        <a href="cbt.html?exam=NEET" class="btn btn-outline" onclick="openCbtPortal(event, 'NEET')">🩺 NEET Portal</a>
+        <button type="button" class="btn btn-outline" onclick="openAdmissionModal()">📝 Admission Form</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="thirukkural-section">
+      <div class="kural-box">
+        <img src="valluvar.png" alt="Thiruvalluvar" class="valluvar-img" onerror="this.style.display='none';" />
+        <div class="kural-text">
+          <span class="kural-badge">📜 Thirukkural of the Day • இன்றைய திருக்குறள்</span>
+          <div class="kural-highlight">
+            <div class="kural-verse" aria-label="Thirukkural">
+              <span class="kural-line-1">கற்க கசடறக் கற்பவை கற்றபின்</span>
+              <span class="kural-line-2">நிற்க அதற்குத் தக.</span>
+            </div>
+          </div>
+          <p class="kural-en">Meaning: Learn thoroughly what ought to be learned, and after learning, live in accordance with that knowledge.</p>
+          <p class="kural-meaning"><strong>பொருள்:</strong> குற்றமறக் கற்க வேண்டிய நூல்களைக் கற்றபின், கற்ற கல்விக்குத் தகுந்தபடி நெறியில் நிற்க வேண்டும்.</p>
+
+          <div class="snl-countdown-bar" id="exam-countdown">
+            <div class="snl-cd-card">
+              <span class="snl-cd-label">TN 12th Public Exam (03 Mar 2027)</span>
+              <span class="snl-cd-days" id="cd12">-- நாட்கள் உள்ளன</span>
+            </div>
+            <div class="snl-cd-card">
+              <span class="snl-cd-label">TN 10th Public Exam (17 Mar 2027)</span>
+              <span class="snl-cd-days" id="cd10">-- நாட்கள் உள்ளன</span>
+            </div>
+          </div>
+
+          <details class="snl-tt-box">
+            <summary class="snl-tt-summary">📅 TN 2027 Public Exam Key Dates (Click to View)</summary>
+            <div class="snl-tt-grid">
+              <div class="snl-tt-card">
+                <h4>Class 12 (+2) — DGE 2027</h4>
+                <ul>
+                  <li><strong>Tamil:</strong> 03 Mar 2027 (Wed)</li>
+                  <li><strong>English:</strong> 08 Mar 2027 (Mon)</li>
+                  <li><strong>Chemistry:</strong> 12 Mar 2027</li>
+                  <li><strong>Biology / Botany:</strong> 19 Mar 2027</li>
+                  <li><strong>Physics:</strong> 23 Mar 2027</li>
+                  <li><strong>Maths / Zoology:</strong> 29 Mar 2027</li>
+                </ul>
+              </div>
+              <div class="snl-tt-card">
+                <h4>Class 10 (SSLC) — DGE 2027</h4>
+                <ul>
+                  <li><strong>Tamil:</strong> 17 Mar 2027 (Wed)</li>
+                  <li><strong>English:</strong> 25 Mar 2027 (Thu)</li>
+                  <li><strong>Mathematics:</strong> 31 Mar 2027</li>
+                  <li><strong>Science:</strong> 05 Apr 2027</li>
+                  <li><strong>Social Science:</strong> 09 Apr 2027</li>
+                  <li><strong>Optional Language:</strong> 12 Apr 2027</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="snl-live-wrap" id="live-classes">
+        <h2 class="snl-live-heading">🎥 Live Classes • நேரடி வகுப்புகள்</h2>
+        <div class="snl-dual-grid">
+          <div class="snl-media-card">
+            <span class="snl-badge snl-badge-live" id="liveStatusBadge">● LIVE / MEET</span>
+            <h3 class="snl-card-title" id="liveClassTitle">Class 12 • Board &amp; Chemistry</h3>
+            <p class="snl-card-desc">நேரடி வகுப்பு மற்றும் சந்தேக நிவர்த்தி (Google Meet). Live doubt clearing, numericals &amp; revision.</p>
+            <div class="snl-video-wrap" id="liveVideoBox"></div>
+            <a id="liveClassQuickLink" href="https://meet.google.com/" target="_blank" rel="noopener" class="snl-card-btn snl-btn-gold">Join Live Class →</a>
+          </div>
+
+          <div class="snl-media-card">
+            <span class="snl-badge snl-badge-yt">▶ PLAYLIST / REPLAY</span>
+            <h3 class="snl-card-title">Uploaded Class Videos • YouTube</h3>
+            <p class="snl-card-desc">சேனல்ல அப்லோட் பண்ற வீடியோக்கள் இங்கே வரிசையா வரும். 3D Chemistry, Science Shorts &amp; Revision.</p>
+            <div class="snl-video-wrap" id="ytPlaylistBox"></div>
+            <a id="ytQuickLink" href="https://www.youtube.com/@SriNarayaniLakshmiTuition" target="_blank" rel="noopener" class="snl-card-btn snl-btn-navy">Open YouTube →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="daily-cbt">
+      <div class="card">
+        <div class="rules-banner"><strong>தினசரி பயிற்சியே தேர்ச்சியைத் தரும்</strong></div>
+        <div class="papers-header">
+          <div>
+            <h2 class="section-title" style="margin-bottom:2px;">🧠 தினசரி இலவச பயிற்சி (Daily Free Practice)</h2>
+            <p class="status-note" style="margin-bottom:0;">தனி CBT பக்கத்தில் தேர்வு திறக்கும்.</p>
+          </div>
+        </div>
+        <div class="cbt-launcher">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <input type="text" id="dailyStudentName" class="filter-select" placeholder="Student Name (Optional)" style="min-width:170px;" />
+            <select id="dailyClassSelect" class="filter-select">
+              <option value="6">Class 6</option>
+              <option value="7">Class 7</option>
+              <option value="8">Class 8</option>
+              <option value="9">Class 9</option>
+              <option value="10">Class 10</option>
+              <option value="11">Class 11</option>
+              <option value="12" selected>Class 12</option>
+              <option value="NEET">NEET</option>
+              <option value="JEE">JEE</option>
+            </select>
+          </div>
+          <a href="daily-cbt.html" class="btn btn-primary" onclick="openDailyFreePortal(event)">Start Daily CBT →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="exams">
+      <div class="portal-box">
+        <div><h3>🎯 Dedicated JEE &amp; NEET CBT Portals</h3></div>
+        <div class="btn-group">
+          <a href="cbt.html?exam=JEE" class="btn btn-primary" onclick="openCbtPortal(event, 'JEE')">Open JEE Portal →</a>
+          <a href="cbt.html?exam=NEET" class="btn btn-navy" onclick="openCbtPortal(event, 'NEET')">Open NEET Portal →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="papers">
+      <div class="card">
+        <div class="papers-header">
+          <h2 class="section-title" style="margin-bottom:0;">📄 Previous Year Question Papers</h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="paperYearFilter" class="filter-select" onchange="selectPaperYear(this.value)">
+              <option value="ALL">All Years</option>
+            </select>
+            <button type="button" class="btn btn-navy" style="padding:7px 14px;font-size:0.84rem;" onclick="fetchPapersFromSheet()">↻ Refresh</button>
+          </div>
+        </div>
+        <p class="status-note" id="papersStatus">Loading live question papers...</p>
+        <div class="class-tabs" id="classTabs"></div>
+        <div class="paper-list" id="paperList"></div>
+      </div>
+    </section>
+
+    <section id="cbt-portal">
+      <div class="card">
+        <div class="papers-header">
+          <div>
+            <h2 class="section-title" style="margin-bottom:2px;">💳 Weekly Paid CBT Access</h2>
+            <p class="status-note" style="margin-bottom:0;">10th &amp; 12th weekly twice tests — Razorpay payment முடிஞ்சதும் நேரடியாக தேர்வு திறக்கும்.</p>
+          </div>
+          <div class="notice-pill">WEEKLY PAID · RAZORPAY</div>
+        </div>
+
+        <div class="auth-box" id="snl-request-box">
+          <h3>Weekly Paid CBT Unlock (10th &amp; 12th)</h3>
+          <div class="auth-row-2">
+            <input id="snl-req-name" class="auth-input" type="text" placeholder="மாணவர் பெயர் / Student Name" />
+            <input id="snl-req-phone" class="auth-input" type="tel" maxlength="10" placeholder="WhatsApp Number (10 digits)" />
+          </div>
+          <div class="auth-row-2">
+            <select id="snl-req-class" class="auth-input">
+              <option value="12th">12th (Physics + Chemistry)</option>
+              <option value="10th">10th (Science + Maths)</option>
+            </select>
+            <select id="snl-req-plan" class="auth-input">
+              <option value="W2_MON">W2_MON — Monday Test</option>
+              <option value="W2_THU">W2_THU — Thursday Test</option>
+            </select>
+          </div>
+          <button type="button" id="snl-pay-btn" class="btn btn-accent" style="width:100%;" onclick="startWeeklyPaidRazorpay()">
+            💳 Pay &amp; Open Weekly Paid CBT →
+          </button>
+          <div id="snl-req-status" class="status-note" style="margin-top:8px;margin-bottom:0;"></div>
+        </div>
+
+        <div class="study-grid">
+          <div class="study-box s10">
+            <div class="study-head">
+              <strong>10th Study Material</strong>
+              <span class="coming-badge">Coming Soon</span>
+            </div>
+            <p>Science &amp; Maths முக்கிய வினாக்கள் மற்றும் பொதுத் தேர்வு தொகுப்பு விரைவில்.</p>
+          </div>
+          <div class="study-box s12">
+            <div class="study-head">
+              <strong>12th Study Material</strong>
+              <span class="coming-badge">Coming Soon</span>
+            </div>
+            <p>Physics &amp; Chemistry முக்கிய வினாக்கள் மற்றும் Revision தொகுப்பு விரைவில்.</p>
+          </div>
+        </div>
+
+        <div class="feedback-box">
+          <h3>📝 Post-Exam Feedback</h3>
+          <div class="auth-row-2">
+            <select id="fbRating" class="auth-input">
+              <option value="5">5 ★ — Excellent</option>
+              <option value="4">4 ★ — Good</option>
+              <option value="3">3 ★ — Average</option>
+              <option value="2">2 ★ — Fair</option>
+              <option value="1">1 ★ — Needs Work</option>
+            </select>
+            <input id="fbComment" class="auth-input" type="text" placeholder="உங்கள் கருத்து / Comment (Optional)" />
+          </div>
+          <button type="button" class="btn btn-primary" onclick="submitFeedback()">Send Feedback</button>
+          <div id="fbStatus" class="status-note" style="margin-top:6px;margin-bottom:0;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faculty">
+      <div class="faculty-wrap">
+        <h2 class="section-title" style="margin-bottom:6px;">🎓 எங்கள் ஆசிரியர்கள் (Our Faculty)</h2>
+        <p class="status-note" style="margin-bottom:12px;">தகுதிவாய்ந்த ஆசிரியர்கள் &amp; போட்டித் தேர்வு வழிகாட்டிகள்</p>
+        <div class="faculty-grid">
+          <div class="faculty-card">
+            <div class="faculty-avatar">MP</div>
+            <div class="faculty-name">மணிகண்டன் பெருமாள்</div>
+            <span class="faculty-qual">NET (PhD) • JAM • CUET Qualified</span>
+            <div class="faculty-sub">Science &amp; Chemistry</div>
+            <p class="faculty-note">வகுப்பு 9–12 அறிவியல், வேதியியல் &amp; Board Exam சிறப்புப் பயிற்சி.</p>
+          </div>
+          <div class="faculty-card">
+            <div class="faculty-avatar">SL</div>
+            <div class="faculty-name">ஸ்ரீ நாராயணி லட்சுமி</div>
+            <span class="faculty-qual">M.Sc. Physics • NEET / JEE Mentor</span>
+            <div class="faculty-sub">Physics &amp; NEET / JEE</div>
+            <p class="faculty-note">வகுப்பு 11–12 இயற்பியல் மற்றும் NEET / JEE அடிப்படை &amp; மேம்பட்ட பயிற்சி.</p>
+          </div>
+          <div class="faculty-card">
+            <div class="faculty-avatar">PP</div>
+            <div class="faculty-name">பத்மபிரியா</div>
+            <span class="faculty-qual">M.Sc., B.Ed.</span>
+            <div class="faculty-sub">Mathematics &amp; NEET Coach</div>
+            <p class="faculty-note">வகுப்பு 9–12 கணிதப் பயிற்சி மற்றும் NEET தேர்வு வழிகாட்டுதல்.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="card" style="text-align: center;">
+        <h3>📞 Contact &amp; Admissions • தொடர்புக்கு</h3>
+        <p style="margin-bottom: 6px;">Sri Narayani Lakshmi Tuition Center, Tindivanam, Tamil Nadu.</p>
+        <p style="margin-bottom: 14px; font-weight: 700; color: var(--primary);">
+          ✉️ <a href="mailto:srinarayanilakshmituitioncenter@gmail.com" style="color: var(--blue); text-decoration: none;">srinarayanilakshmituitioncenter@gmail.com</a>
+        </p>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" onclick="openAdmissionModal()">📝 Admission Form</button>
+          <a href="https://wa.me/917904276876?text=Vanakkam%2C%20SNL%20Tuition%20enquiry." target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="snl-mascot" id="snlMascot">
+    <div class="snl-bubble">
+      <span id="snlTipText">Weekly Paid CBT கிளிக் பண்ணி 50 கேள்வி டெஸ்ட் எழுதுங்க!</span>
+      <div class="snl-bubble-actions">
+        <a id="snlTipLink" class="snl-bubble-btn" href="paid-cbt.html?paid=1">திறக்க →</a>
+        <button type="button" class="snl-close-btn" onclick="hideMascot()" title="மறை">✕</button>
+      </div>
+    </div>
+    <button type="button" class="snl-teacher-btn" onclick="cycleMascotTip()" aria-label="Teacher Guide">
+      <svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="20" r="10" fill="#f5c6a5" stroke="#0f2952" stroke-width="2"/>
+        <path d="M21 17c2-7 20-7 22 0" fill="#0f2952"/>
+        <circle cx="28.5" cy="20" r="1.5" fill="#0f2952"/>
+        <circle cx="35.5" cy="20" r="1.5" fill="#0f2952"/>
+        <path d="M29 24.5c2 2 4 2 6 0" stroke="#0f2952" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M18 52c1-11 8-18 14-18s13 7 14 18" fill="#1d4ed8" stroke="#0f2952" stroke-width="2"/>
+        <path d="M46 38l10-8" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="modal-backdrop" id="admissionModal" onclick="if(event.target===this)closeAdmissionModal()">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeAdmissionModal()">&times;</button>
+      <h3 style="color:var(--primary);margin-bottom:10px;">Admission Enquiry • சேர்க்கை படிவம்</h3>
+      <form id="admissionForm" onsubmit="submitAdmissionForm(event)">
+        <div class="form-group">
+          <label for="admName">Student Name / மாணவர் பெயர் *</label>
+          <input id="admName" type="text" required placeholder="Enter student name" />
+        </div>
+        <div class="form-group">
+          <label for="admCourse">Course *</label>
+          <select id="admCourse" required>
+            <option value="Class 12 Admission">Class 12 Admission</option>
+            <option value="NEET Coaching Admission">NEET Coaching Admission</option>
+            <option value="JEE Coaching Admission">JEE Coaching Admission</option>
+            <option value="Class 6–11 Tuition">Class 6–11 Tuition</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="admPhone">Mobile / WhatsApp Number *</label>
+          <input id="admPhone" type="tel" required pattern="[0-9]{10}" placeholder="10-digit number" />
+        </div>
+        <button type="submit" class="btn btn-wa" style="width:100%;">💬 Send Enquiry on WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 <strong>Sri Narayani Lakshmi Tuition Center</strong>, Tindivanam. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const SNL_API_URL = "https://script.google.com/macros/s/AKfycbyrH0vsSkROpKXSkdXjiqLTyvt2Jh8mSPNiHtkwBaW2wXAbafiWO6GZ2nJLvmbgHlBl/exec";
+    const DAILY_PORTAL_FILE = "daily-cbt.html";
+    const UNIFIED_CBT_FILE = "cbt.html";
+    const PAID_CBT_FILE = "paid-cbt.html";
+    const RAZORPAY_PAY_URL = "https://pages.razorpay.com/snl-paid-cbt";
+    const LIVE_CLASS_URL = "";
+    const SNL_WHATSAPP = "917904276876";
+    const CHANNEL_URL = "https://www.youtube.com/@SriNarayaniLakshmiTuition";
+    const CLASSES = ["6", "7", "8", "9", "10", "11", "12", "NEET", "JEE"];
+
+    let activePaperClass = "12";
+    let activePaperYear = "ALL";
+    let allPapers = [];
+
+    function readStorageJson(key) {
+      try { return JSON.parse(localStorage.getItem(key) || "{}"); }
+      catch (_) { return {}; }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(url) {
+      const t = String(url || "").trim();
+      return /^https?:\/\//i.test(t) ? t : "#";
+    }
+
+    function formatTrackLabel(cls) {
+      return (cls === "NEET" || cls === "JEE") ? cls : `Class ${cls}`;
+    }
+
+    function normalizeClassOrTrack(rawVal) {
+      const raw = String(rawVal || "").trim().toUpperCase();
+      if (raw.includes("NEET")) return "NEET";
+      if (raw.includes("JEE")) return "JEE";
+      return raw.replace(/[^0-9]/g, "");
+    }
+
+    // PATCH: Group 6-12, JEE, NEET, and PAID separately without mixing
+    function buildSNLGroups(allQuestions) {
+      const list = Array.isArray(allQuestions) ? allQuestions : [];
+      const groups = {
+        "6": [], "7": [], "8": [], "9": [], "10": [], "11": [], "12": [],
+        "JEE": [], "NEET": [], "PAID": []
+      };
+
+      list.forEach(q => {
+        const track = String(q.track || "").trim().toUpperCase();
+        const code = String(q.test_code || "").trim().toUpperCase();
+
+        if (track === "PAID" || code.startsWith("P") || code.startsWith("W")) {
+          groups["PAID"].push(q);
+          return;
+        }
+        if (track === "JEE" || code.startsWith("J")) {
+          groups["JEE"].push(q);
+          return;
+        }
+        if (track === "NEET" || code.startsWith("N")) {
+          groups["NEET"].push(q);
+          return;
+        }
+
+        const match = code.match(/^C(6|7|8|9|10|11|12)/) ||
+                      String(q.class || "").match(/\b(6|7|8|9|10|11|12)\b/);
+        if (match) {
+          groups[match[1]].push(q);
+        }
+      });
+
+      return groups;
+    }
+
+    function isActiveFlag(val) {
+      const s = String(val ?? "TRUE").trim().toUpperCase();
+      return s !== "FALSE" && s !== "0" && s !== "NO";
+    }
+
+    function updateHeaderClock() {
+      const now = new Date();
+      const tEl = document.getElementById("snlClockTime");
+      const dEl = document.getElementById("snlClockDate");
+      if (tEl) {
+        tEl.textContent = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+      }
+      if (dEl) {
+        const d = now.toLocaleDateString("ta-IN", { day: "2-digit", month: "short", year: "numeric" });
+        dEl.textContent = `${d} • 50Q CBT`;
+      }
+    }
+
+    const SNL_TIPS = [
+      { text: "Weekly Paid CBT கிளிக் பண்ணி 50 கேள்வி டெஸ்ட் எழுதுங்க!", label: "CBT →", href: "paid-cbt.html?paid=1" },
+      { text: "தினம் ஒரு திருக்குறள் படிங்க; கீழே Live Class & YouTube இருக்கு.", label: "பார்க்க →", href: "#live-classes" },
+      { text: "10th & 12th Study Material விரைவில் (Coming Soon).", label: "மேலே →", href: "#cbt-portal" }
+    ];
+    let snlTipIdx = 0;
+    function cycleMascotTip() {
+      snlTipIdx = (snlTipIdx + 1) % SNL_TIPS.length;
+      const tip = SNL_TIPS[snlTipIdx];
+      const txt = document.getElementById("snlTipText");
+      const link = document.getElementById("snlTipLink");
+      if (txt) txt.textContent = tip.text;
+      if (link) { link.textContent = tip.label; link.href = tip.href; }
+    }
+    function hideMascot() {
+      const m = document.getElementById("snlMascot");
+      if (m) m.style.display = "none";
+    }
+
+    function extractYouTubeId(input) {
+      if (!input) return "";
+      const s = String(input).trim();
+      const m = s.match(/(?:v=|\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(s) ? s : "");
+    }
+
+    function extractPlaylistId(input) {
+      if (!input) return "";
+      const s = String(input).trim();
+      const m = s.match(/[?&]list=([A-Za-z0-9_-]+)/);
+      if (m) return m[1];
+      return /^PL[A-Za-z0-9_-]+$/i.test(s) ? s : "";
+    }
+
+    function renderVideoBox(boxId, opts) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      const vid = extractYouTubeId(opts.videoId);
+      const pid = extractPlaylistId(opts.playlistId);
+      const fallbackUrl = opts.fallbackUrl || CHANNEL_URL;
+      const label = opts.label || "Watch on YouTube";
+
+      const embedSrc = vid
+        ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?rel=0`
+        : (pid ? `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(pid)}&rel=0` : "");
+
+      const isHttp = /^https?:/i.test(window.location.protocol);
+      if (embedSrc && isHttp) {
+        box.innerHTML = `<iframe src="${embedSrc}" title="${escapeHtml(label)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+        return;
+      }
+
+      const posterBg = vid
+        ? `linear-gradient(rgba(15,23,42,0.45),rgba(15,23,42,0.72)),url('https://i.ytimg.com/vi/${encodeURIComponent(vid)}/hqdefault.jpg')`
+        : `linear-gradient(135deg,#0f2952,#1e4684)`;
+
+      box.innerHTML = `<div class="snl-video-poster" style="background-image:${posterBg}" onclick="window.open('${escapeHtml(fallbackUrl)}','_blank','noopener')"><span class="snl-play-pill">▶ ${escapeHtml(label)}</span><span style="font-size:0.78rem;color:#e2e8f0;">Netlify / HTTPS-ல் உள்ளேயே பிளே ஆகும்</span></div>`;
+    }
+
+    function startWeeklyPaidRazorpay() {
+      const statusEl = document.getElementById("snl-req-status");
+      const name = (document.getElementById("snl-req-name").value || "").trim();
+      const wa = (document.getElementById("snl-req-phone").value || "").replace(/\D/g, "");
+      const cls = document.getElementById("snl-req-class").value || "12th";
+      const batch = document.getElementById("snl-req-plan").value || "W2_MON";
+
+      if (!name || wa.length !== 10) {
+        statusEl.innerHTML = "<span style='color:#b91c1c;font-weight:600;'>மாணவர் பெயர் மற்றும் 10 இலக்க WhatsApp நம்பர் உள்ளிடவும்.</span>";
+        return;
+      }
+      try {
+        localStorage.setItem("snl_paid_draft", JSON.stringify({ name, wa, cls, batch }));
+        localStorage.setItem("snl_student_name", name);
+      } catch (_) {}
+      statusEl.innerHTML = "<span style='color:#15803d;font-weight:600;'>Razorpay திறக்கிறது... Payment முடிஞ்சதும் தானாக தேர்வுக்குத் திரும்பும்.</span>";
+      window.open(RAZORPAY_PAY_URL, "_blank", "noopener");
+    }
+
+    (function catchPaidRedirectOnIndex() {
+      const p = new URLSearchParams(window.location.search);
+      const payId = p.get("razorpay_payment_id") || p.get("payment_id");
+      if (p.get("paid") === "1" || payId) {
+        try {
+          localStorage.setItem("snl_paid_ok", "1");
+          if (payId) localStorage.setItem("snl_paid_ref", payId);
+        } catch (_) {}
+        const draft = readStorageJson("snl_paid_draft");
+        const qs = new URLSearchParams({ paid: "1" });
+        if (payId) qs.set("payment_id", payId);
+        if (draft.cls) qs.set("cls", draft.cls);
+        if (draft.batch) qs.set("batch", draft.batch);
+        if (draft.name) qs.set("name", draft.name);
+        window.location.replace(`${PAID_CBT_FILE}?${qs.toString()}`);
+      }
+    })();
+
+    function updateExamCountdown() {
+      const now = new Date();
+      const t12 = new Date("2027-03-03T10:00:00+05:30");
+      const t10 = new Date("2027-03-17T10:00:00+05:30");
+      const diffDays = (target) => Math.max(0, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
+      const el12 = document.getElementById("cd12");
+      const el10 = document.getElementById("cd10");
+      if (el12) el12.textContent = diffDays(t12) + " நாட்கள் உள்ளன";
+      if (el10) el10.textContent = diffDays(t10) + " நாட்கள் உள்ளன";
+    }
+
+    function openDailyFreePortal(event) {
+      if (event) event.preventDefault();
+      const studentName = (document.getElementById("dailyStudentName").value || "Guest").trim();
+      const cls = document.getElementById("dailyClassSelect").value || "12";
+      const groups = window.SNL_QUESTION_GROUPS || buildSNLGroups(window.SNL_QUESTIONS || []);
+      try {
+        localStorage.setItem("snl_student_name", studentName);
+        localStorage.setItem("snl_student_class", cls);
+        localStorage.setItem("snl_selected_class", cls);
+        localStorage.setItem("snl_selected_track", "DAILY");
+        localStorage.setItem("snl_api_url", SNL_API_URL);
+        localStorage.setItem("snl_active_questions", JSON.stringify(groups[cls] || []));
+      } catch (_) {}
+      window.location.href = `${DAILY_PORTAL_FILE}?track=DAILY&class=${encodeURIComponent(cls)}&name=${encodeURIComponent(studentName)}`;
+    }
+
+    function openCbtPortal(event, examTrack) {
+      if (event) event.preventDefault();
+      const track = (examTrack || "JEE").toUpperCase();
+      let savedName = "Guest", savedClass = "12";
+      try {
+        savedName = localStorage.getItem("snl_student_name") || "Guest";
+        savedClass = localStorage.getItem("snl_student_class") || "12";
+      } catch (_) {}
+      const studentName = (document.getElementById("dailyStudentName").value || savedName).trim();
+      const cls = document.getElementById("dailyClassSelect").value || savedClass;
+      const groups = window.SNL_QUESTION_GROUPS || buildSNLGroups(window.SNL_QUESTIONS || []);
+      try {
+        localStorage.setItem("snl_student_name", studentName);
+        localStorage.setItem("snl_student_class", cls);
+        localStorage.setItem("snl_selected_track", track);
+        localStorage.setItem("snl_api_url", SNL_API_URL);
+        localStorage.setItem("snl_active_questions", JSON.stringify(groups[track] || []));
+      } catch (_) {}
+      window.location.href = `${UNIFIED_CBT_FILE}?exam=${encodeURIComponent(track)}&class=${encodeURIComponent(cls)}&name=${encodeURIComponent(studentName)}`;
+    }
+
+    function openAdmissionModal() { document.getElementById("admissionModal").classList.add("open"); }
+    function closeAdmissionModal() { document.getElementById("admissionModal").classList.remove("open"); }
+
+    function submitAdmissionForm(event) {
+      event.preventDefault();
+      const name = document.getElementById("admName").value.trim();
+      const course = document.getElementById("admCourse").value;
+      const phone = document.getElementById("admPhone").value.trim();
+      const msg = `Admission Enquiry - SNL\nStudent: ${name}\nCourse: ${course}\nPhone: ${phone}`;
+      window.open("https://wa.me/" + SNL_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+      closeAdmissionModal();
+    }
+
+    async function submitFeedback() {
+      const statusEl = document.getElementById("fbStatus");
+      const draft = readStorageJson("snl_paid_draft");
+      const name = ((document.getElementById("dailyStudentName") || {}).value || (document.getElementById("snl-req-name") || {}).value || draft.name || "Guest").trim();
+      const track = ((document.getElementById("snl-req-class") || {}).value) || "12th";
+      const rating = Number(document.getElementById("fbRating").value || 5);
+      const comment = document.getElementById("fbComment").value.trim();
+      statusEl.textContent = "Saving feedback...";
+      try {
+        await fetch(SNL_API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "save_feedback", student_id: "GUEST", name, track, test_code: "WEEKLY_PAID", rating, comment })
+        });
+        document.getElementById("fbComment").value = "";
+        statusEl.innerHTML = "<span style='color:#15803d;font-weight:600;'>✓ Feedback அனுப்பப்பட்டது (Feedback tab).</span>";
+      } catch (_) {
+        statusEl.innerHTML = "<span style='color:#b91c1c;font-weight:600;'>பின்னர் மீண்டும் முயற்சிக்கவும்.</span>";
+      }
+    }
+
+    function renderPaperYearOptions() {
+      const years = Array.from(new Set(allPapers.map(p => (p.year || "").trim()).filter(Boolean))).sort().reverse();
+      const sel = document.getElementById("paperYearFilter");
+      if (!sel) return;
+      const prev = activePaperYear;
+      sel.innerHTML = `<option value="ALL">All Years</option>` + years.map(y => `<option value="${escapeHtml(y)}">${escapeHtml(y)}</option>`).join("");
+      if (prev && (prev === "ALL" || years.includes(prev))) {
+        sel.value = prev;
+      } else {
+        activePaperYear = "ALL";
+      }
+    }
+    function selectPaperYear(yr) { activePaperYear = yr || "ALL"; renderPapers(); }
+    function renderPaperTabs() {
+      const el = document.getElementById("classTabs");
+      if (!el) return;
+      el.innerHTML = CLASSES.map(cls =>
+        `<button type="button" class="tab-btn ${cls === activePaperClass ? "active" : ""}" onclick="activePaperClass='${cls}';renderPaperTabs();renderPapers();">${formatTrackLabel(cls)}</button>`
+      ).join("");
+    }
+    function renderPapers() {
+      const el = document.getElementById("paperList");
+      if (!el) return;
+      const list = allPapers.filter(p => p.cls === activePaperClass && (activePaperYear === "ALL" || p.year === activePaperYear));
+      el.innerHTML = list.length
+        ? list.map(p => `<div class="paper-item"><div><span class="tag">${escapeHtml(formatTrackLabel(p.cls))}</span><span class="tag">${escapeHtml(p.year)}</span><h3>${escapeHtml(p.title)}</h3></div><a class="small-link" href="${escapeHtml(safeUrl(p.url))}" target="_blank" rel="noopener">Open Paper →</a></div>`).join("")
+        : `<div class="paper-item"><p>No papers for ${escapeHtml(formatTrackLabel(activePaperClass))}.</p></div>`;
+    }
+
+    async function syncMasterPortal() {
+      const statusEl = document.getElementById("papersStatus");
+      const liveBtn = document.getElementById("liveClassQuickLink");
+      const ytBtn = document.getElementById("ytQuickLink");
+      let meetUrl = LIVE_CLASS_URL || "https://meet.google.com/";
+      let playlistId = "";
+      let videoId = "";
+
+      try {
+        const res = await fetch(`${SNL_API_URL}?action=all&_t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        if (!data || data.ok === false) throw new Error("API error");
+
+        const tickers = Array.isArray(data.tickers) ? data.tickers : [];
+        const activeTicker = tickers.find(t => isActiveFlag(t.active)) || tickers[0];
+        if (activeTicker) {
+          const bar = document.querySelector(".ticker-bar");
+          if (bar) bar.style.display = "block";
+          if (activeTicker.badge) document.getElementById("tickerBadge").textContent = activeTicker.badge;
+          if (activeTicker.message) document.getElementById("tickerMessage").textContent = activeTicker.message;
+          const applyBtn = document.getElementById("tickerApplyBtn");
+          if (applyBtn && activeTicker.link_text) applyBtn.textContent = activeTicker.link_text;
+          if (applyBtn && activeTicker.link_url) {
+            applyBtn.onclick = () => {
+              if (String(activeTicker.link_url).startsWith("#")) window.location.hash = activeTicker.link_url;
+              else window.open(activeTicker.link_url, "_blank", "noopener");
+            };
+          }
+        }
+
+        const cfg = data.config || {};
+        const sheetMeet = cfg.meet_link || cfg.live_url || "";
+        if (/^https?:\/\//i.test(sheetMeet) && !LIVE_CLASS_URL) meetUrl = sheetMeet;
+        playlistId = cfg.yt_playlist_id || "";
+        videoId = cfg.yt_video_id || "";
+        if (liveBtn) liveBtn.href = meetUrl;
+        const cleanPid = extractPlaylistId(playlistId);
+        if (ytBtn && cleanPid) {
+          ytBtn.href = `https://www.youtube.com/playlist?list=${encodeURIComponent(cleanPid)}`;
+        }
+        const stBadge = document.getElementById("liveStatusBadge");
+        if (stBadge && cfg.live_status) {
+          stBadge.textContent = String(cfg.live_status).toUpperCase() === "LIVE" ? "● LIVE / MEET" : `○ ${cfg.live_status}`;
+        }
+        const titleEl = document.getElementById("liveClassTitle");
+        if (titleEl && cfg.class_label) titleEl.textContent = cfg.class_label;
+
+        const rawPapers = Array.isArray(data.papers) ? data.papers : [];
+        allPapers = rawPapers
+          .map(p => ({
+            cls: normalizeClassOrTrack(p.class || p.track || p.cls || ""),
+            title: p.title || p.name || "Question Paper",
+            year: String(p.year || "PYQ"),
+            url: p.pdf_url || p.url || "#"
+          }))
+          .filter(p => CLASSES.includes(p.cls));
+
+        if (statusEl) statusEl.textContent = `Synced • ${allPapers.length} paper(s).`;
+
+        if (Array.isArray(data.questions)) {
+          window.SNL_QUESTIONS = data.questions;
+          const groups = buildSNLGroups(data.questions);
+          window.SNL_QUESTION_GROUPS = groups;
+          try {
+            localStorage.setItem("snl_master_questions", JSON.stringify(data.questions));
+            localStorage.setItem("snl_question_groups", JSON.stringify(groups));
+          } catch (_) {}
+        }
+      } catch (e) {
+        if (statusEl) statusEl.textContent = "Unable to sync papers from Master Sheet.";
+      }
+
+      renderVideoBox("liveVideoBox", { videoId, playlistId, fallbackUrl: meetUrl, label: "Open Live / Preview" });
+      renderVideoBox("ytPlaylistBox", { playlistId, videoId, fallbackUrl: (ytBtn && ytBtn.href) || CHANNEL_URL, label: "Open YouTube Playlist" });
+      renderPaperYearOptions();
+      renderPaperTabs();
+      renderPapers();
+    }
+
+    function fetchPapersFromSheet() { syncMasterPortal(); }
+
+    updateHeaderClock();
+    setInterval(updateHeaderClock, 1000);
+    setInterval(cycleMascotTip, 6500);
+    updateExamCountdown();
+    renderVideoBox("liveVideoBox", { fallbackUrl: "https://meet.google.com/", label: "Open Live / Preview" });
+    renderVideoBox("ytPlaylistBox", { fallbackUrl: CHANNEL_URL, label: "Open YouTube Channel" });
+    syncMasterPortal();
+  </script>
+</body>
+</html>
