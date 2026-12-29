@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://snltuition.netlify.app/sitemap.xml
