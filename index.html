@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <title>ஸ்ரீ நாராயணி லட்சுமி டியூஷன் சென்டர் | Tindivanam</title>
   <meta name="description" content="Sri Narayani Lakshmi Tuition Center, Tindivanam — Class 6–12 Tuition, Daily Free CBT, Weekly Paid CBT, and JEE/NEET Mock Tests." />
   <link rel="canonical" href="https://snltuition.netlify.app/" />
@@ -20,7 +21,7 @@
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&family=Noto+Serif+Tamil:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <!-- Optional AdSense Script (Enable after custom domain approval):
+  <!-- AdSense Script: Custom domain approval கிடைச்சதும் ca-pub ID மாத்தி uncomment செய்யவும்
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
   -->
   <script type="application/ld+json">
@@ -173,11 +174,11 @@
       font-size: 0.88rem;
       font-weight: 600;
       will-change: transform;
-      animation: snlTickerScroll 20s linear infinite;
+      animation: snlTickerScroll 22s linear infinite;
     }
     .ticker-viewport:hover .ticker-marquee { animation-play-state: paused; }
     @keyframes snlTickerScroll {
-      0% { transform: translateX(100%); }
+      0% { transform: translateX(65%); }
       100% { transform: translateX(-100%); }
     }
     .ticker-apply-btn {
@@ -683,12 +684,12 @@
           <span class="kural-badge">📜 Thirukkural of the Day • இன்றைய திருக்குறள்</span>
           <div class="kural-highlight">
             <div class="kural-verse" aria-label="Thirukkural">
-              <span class="kural-line-1">கற்க கசடறக் கற்பவை கற்றபின்</span>
-              <span class="kural-line-2">நிற்க அதற்குத் தக.</span>
+              <span class="kural-line-1" id="kuralLine1">கற்க கசடறக் கற்பவை கற்றபின்</span>
+              <span class="kural-line-2" id="kuralLine2">நிற்க அதற்குத் தக.</span>
             </div>
           </div>
-          <p class="kural-en">Meaning: Learn thoroughly what ought to be learned, and after learning, live in accordance with that knowledge.</p>
-          <p class="kural-meaning"><strong>பொருள்:</strong> குற்றமறக் கற்க வேண்டிய நூல்களைக் கற்றபின், கற்ற கல்விக்குத் தகுந்தபடி நெறியில் நிற்க வேண்டும்.</p>
+          <p class="kural-en" id="kuralEn">Meaning: Learn thoroughly what ought to be learned, and after learning, live in accordance with that knowledge.</p>
+          <p class="kural-meaning" id="kuralTa"><strong>பொருள்:</strong> குற்றமறக் கற்க வேண்டிய நூல்களைக் கற்றபின், கற்ற கல்விக்குத் தகுந்தபடி நெறியில் நிற்க வேண்டும்.</p>
 
           <div class="snl-countdown-bar" id="exam-countdown">
             <div class="snl-cd-card">
@@ -1056,7 +1057,10 @@
 
     function isActiveFlag(val) {
       const s = String(val ?? "TRUE").trim().toUpperCase();
-      return s !== "FALSE" && s !== "0" && s !== "NO";
+      if (s === "" || s === "\\" || s === "FALSE" || s === "0" || s === "NO" || s === "OFF") {
+        return false;
+      }
+      return true;
     }
 
     function updateHeaderClock() {
@@ -1064,10 +1068,10 @@
       const tEl = document.getElementById("snlClockTime");
       const dEl = document.getElementById("snlClockDate");
       if (tEl) {
-        tEl.textContent = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+        tEl.textContent = now.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
       }
       if (dEl) {
-        const d = now.toLocaleDateString("ta-IN", { day: "2-digit", month: "short", year: "numeric" });
+        const d = now.toLocaleDateString("ta-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", year: "numeric" });
         dEl.textContent = `${d} • 50Q CBT`;
       }
     }
@@ -1280,6 +1284,18 @@
         : `<div class="paper-item"><p>No papers for ${escapeHtml(formatTrackLabel(activePaperClass))}.</p></div>`;
     }
 
+    function applyThirukkuralFromApi(k) {
+      if (!k || typeof k !== "object") return;
+      const l1 = document.getElementById("kuralLine1");
+      const l2 = document.getElementById("kuralLine2");
+      const en = document.getElementById("kuralEn");
+      const ta = document.getElementById("kuralTa");
+      if (l1 && k.line1) l1.textContent = k.line1;
+      if (l2 && k.line2) l2.textContent = k.line2;
+      if (en && k.meaning_en) en.textContent = `Meaning: ${k.meaning_en}`;
+      if (ta && k.meaning_ta) ta.innerHTML = `<strong>பொருள்:</strong> ${escapeHtml(k.meaning_ta)}`;
+    }
+
     async function syncMasterPortal() {
       const statusEl = document.getElementById("papersStatus");
       const liveBtn = document.getElementById("liveClassQuickLink");
@@ -1294,7 +1310,7 @@
         if (!data || data.ok === false) throw new Error("API error");
 
         const tickers = Array.isArray(data.tickers) ? data.tickers : [];
-        const activeTicker = tickers.find(t => isActiveFlag(t.active)) || tickers[0];
+        const activeTicker = tickers.find(t => isActiveFlag(t.active));
         if (activeTicker) {
           const bar = document.querySelector(".ticker-bar");
           if (bar) bar.style.display = "block";
@@ -1313,6 +1329,8 @@
             };
           }
         }
+
+        if (data.thirukkural) applyThirukkuralFromApi(data.thirukkural);
 
         const cfg = data.config || {};
         const sheetMeet = cfg.meet_link || cfg.live_url || "";
