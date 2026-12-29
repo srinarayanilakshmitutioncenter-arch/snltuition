@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sri Narayani Lakshmi Tuition Center — Weekly Paid CBT</title>
+  <meta name="description" content="Sri Narayani Lakshmi Tuition Center Tindivanam — Weekly Paid CBT for Class 10 & Class 12 students with instant Official Scorecard." />
+  <meta name="robots" content="noindex, follow" />
   <style>
     :root {
       --navy: #0f2c6d;
@@ -18,7 +20,7 @@
       --purple: #7c3aed;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: var(--text); }
+    body { margin: 0; font-family: system-ui, -apple-system, Arial, sans-serif; background: var(--bg); color: var(--text); }
     header {
       background: var(--navy); color: #fff; padding: 12px 18px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
@@ -38,6 +40,7 @@
     .btn-success { background: var(--green); color: #fff; }
     .btn-purple { background: var(--purple); color: #fff; }
     .btn-light { background: #e5e7eb; color: var(--text); }
+    .btn-dark { background: #1e293b; color: #fff; }
     .hidden { display: none !important; }
 
     .container { max-width: 1160px; margin: 18px auto; padding: 0 14px; }
@@ -47,9 +50,7 @@
     }
 
     /* 10th / 12th Selection Screen */
-    .class-picker-wrap {
-      max-width: 540px; margin: 48px auto; text-align: center;
-    }
+    .class-picker-wrap { max-width: 540px; margin: 48px auto; text-align: center; }
     .class-picker-wrap h2 { margin: 0 0 8px; color: var(--navy); }
     .class-picker-wrap p { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
     .class-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -57,9 +58,7 @@
       border: 2px solid var(--border); background: #f8faff; border-radius: 12px;
       padding: 26px 16px; cursor: pointer; transition: 0.15s ease;
     }
-    .class-choice-btn:hover {
-      border-color: var(--blue); background: #eff6ff; transform: translateY(-2px);
-    }
+    .class-choice-btn:hover { border-color: var(--blue); background: #eff6ff; transform: translateY(-2px); }
     .class-choice-title { font-size: 26px; font-weight: 800; color: var(--navy); display: block; }
     .class-choice-sub { font-size: 13px; color: var(--muted); margin-top: 6px; display: block; }
 
@@ -68,8 +67,8 @@
       margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
     }
     .meta-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    input, select {
-      padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; background: #fff;
+    input, select, textarea {
+      padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; background: #fff; font-family: inherit;
     }
     .badge-class {
       background: #dbeafe; color: var(--navy); font-weight: 700;
@@ -79,7 +78,7 @@
     .exam-grid { display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
     @media (max-width: 900px) { .exam-grid { grid-template-columns: 1fr; } }
 
-    .q-header { display: flex; justify-content: space-between; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .q-header { display: flex; justify-content: space-between; font-weight: 700; color: var(--navy); margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
     .q-text { font-size: 16px; line-height: 1.5; margin-bottom: 14px; }
     .opt-row {
       display: flex; align-items: center; gap: 10px; border: 1px solid var(--border);
@@ -103,6 +102,58 @@
     .p-review { background: var(--purple); color: #fff; border-color: var(--purple); }
     .p-current { outline: 2px solid var(--navy); outline-offset: 1px; }
 
+    /* Official Score Card */
+    .scorecard {
+      max-width: 860px; margin: 20px auto; padding: 0; overflow: hidden;
+      border-radius: 16px; border: 1px solid #cbd5e1;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      background: #fff;
+    }
+    .sc-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff; padding: 20px 24px;
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .sc-title-group { flex: 1; min-width: 220px; }
+    .sc-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #fbbf24; font-weight: 800; }
+    .sc-title-group h2 { margin: 4px 0; font-size: 22px; }
+    .sc-meta { font-size: 13px; color: #cbd5e1; }
+    .sc-badge {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #fff; padding: 12px 20px; border-radius: 14px;
+      text-align: center; min-width: 126px;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
+    }
+    .sc-badge strong { display: block; font-size: 28px; line-height: 1.1; }
+    .sc-grade {
+      display: inline-block; margin-top: 4px; font-size: 11.5px; font-weight: 800;
+      background: rgba(255, 255, 255, 0.22); padding: 2px 8px; border-radius: 999px;
+    }
+    .sc-body { padding: 22px 24px 26px; }
+    .sc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 640px) { .sc-stats { grid-template-columns: 1fr; } }
+    .sc-stat { border-radius: 12px; padding: 12px 14px; text-align: center; border: 1px solid #e2e8f0; }
+    .sc-stat.c { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .sc-stat.w { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+    .sc-stat.s { background: #f8fafc; border-color: #cbd5e1; color: #334155; }
+    .sc-stat span { display: block; font-size: 12px; font-weight: 700; }
+    .sc-stat strong { font-size: 22px; }
+    .review-item {
+      padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 10px;
+      margin-bottom: 10px; font-size: 14px; line-height: 1.5;
+    }
+    .review-item.ok { border-left: 5px solid #16a34a; background: #f0fdf4; }
+    .review-item.bad { border-left: 5px solid #dc2626; background: #fef2f2; }
+    .review-item.skip { border-left: 5px solid #64748b; background: #f8fafc; }
+    .review-tag {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px; margin-left: 8px;
+    }
+    .ok .review-tag { background: #dcfce7; color: #166534; }
+    .bad .review-tag { background: #fee2e2; color: #991b1b; }
+    .skip .review-tag { background: #e2e8f0; color: #334155; }
+    .sc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
     /* Calculator Popup */
     .calc-modal {
       position: fixed; right: 18px; bottom: 18px; width: 270px; z-index: 999;
@@ -122,6 +173,12 @@
     .c-op { background: #2563eb; }
     .c-eq { background: #16a34a; }
     .c-clr { background: #dc2626; }
+
+    @media print {
+      header, .no-print, #calcModal, #metaBar, #examGrid { display: none !important; }
+      body { background: #fff; }
+      .scorecard { box-shadow: none; border: 1px solid #cbd5e1; margin: 0; max-width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -133,6 +190,7 @@
     <div class="header-right" id="examHeaderControls">
       <div class="timer-box" id="timerBox">Time Left: 60:00</div>
       <button class="btn btn-light" type="button" onclick="toggleCalc()">Calculator</button>
+      <a href="./index.html" class="btn btn-dark">← Portal</a>
     </div>
   </header>
 
@@ -155,7 +213,7 @@
 
     <!-- Step 2: Exam Portal -->
     <div id="examPortal" class="hidden">
-      <div class="card meta-bar">
+      <div class="card meta-bar" id="metaBar">
         <div class="meta-controls">
           <span class="badge-class" id="activeClassBadge">Class: 10th</span>
           <button class="btn btn-light" type="button" onclick="backToClassPicker()">10th / 12th மாற்று</button>
@@ -169,7 +227,7 @@
         <div id="statusText" style="font-size:13px; color:var(--muted);"></div>
       </div>
 
-      <div class="exam-grid">
+      <div class="exam-grid" id="examGrid">
         <div class="card">
           <div class="q-header">
             <span id="qCounter">Question No. 0 / 0</span>
@@ -180,8 +238,8 @@
 
           <div class="nav-bar">
             <div class="nav-left">
-              <button class="btn btn-success" type="button" onclick="saveAndNext()">Save & Next</button>
-              <button class="btn btn-purple" type="button" onclick="markReviewAndNext()">Mark for Review & Next</button>
+              <button class="btn btn-success" type="button" onclick="saveAndNext()">Save &amp; Next</button>
+              <button class="btn btn-purple" type="button" onclick="markReviewAndNext()">Mark for Review &amp; Next</button>
               <button class="btn btn-light" type="button" onclick="clearResponse()">Clear Response</button>
             </div>
             <div class="nav-right">
@@ -200,11 +258,12 @@
             <span><i class="dot" style="background:var(--purple);"></i> Marked Review</span>
           </div>
           <div class="palette-grid" id="paletteGrid"></div>
-          <button class="btn btn-primary" style="width:100%; justify-content:center;" type="button" onclick="submitExam(false)">SUBMIT EXAM</button>
+          <button class="btn btn-primary" id="submitBtn" style="width:100%; justify-content:center;" type="button" onclick="submitExam(false)">SUBMIT EXAM</button>
         </div>
       </div>
 
-      <div id="resultCard" class="card hidden" style="margin-top:16px;"></div>
+      <!-- Official Scorecard (Shown cleanly after submit) -->
+      <div id="resultCard" class="scorecard hidden"></div>
     </div>
   </div>
 
@@ -253,14 +312,13 @@
     let statuses = {};
     let timeLeftSec = 60 * 60;
     let timerInterval = null;
-    let timerStarted = false;
     let submitted = false;
 
-    function startTimerOnce() {
-      if (timerStarted) return;
-      timerStarted = true;
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
       updateTimerText();
       timerInterval = setInterval(() => {
+        if (submitted || !QUESTIONS.length) return;
         timeLeftSec--;
         updateTimerText();
         if (timeLeftSec <= 0) {
@@ -268,6 +326,13 @@
           submitExam(true);
         }
       }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
     }
 
     function updateTimerText() {
@@ -278,16 +343,19 @@
 
     function selectClassAndStart(cls) {
       selectedClass = cls;
+      submitted = false;
+      timeLeftSec = 60 * 60;
       document.getElementById("activeClassBadge").textContent = `Class: ${cls}`;
       document.getElementById("classPicker").classList.add("hidden");
       document.getElementById("examPortal").classList.remove("hidden");
+      document.getElementById("metaBar").classList.remove("hidden");
+      document.getElementById("examGrid").classList.remove("hidden");
       document.getElementById("resultCard").classList.add("hidden");
-      submitted = false;
-      startTimerOnce();
       loadPaidQuestions();
     }
 
     function backToClassPicker() {
+      stopTimer();
       document.getElementById("examPortal").classList.add("hidden");
       document.getElementById("classPicker").classList.remove("hidden");
     }
@@ -303,50 +371,76 @@
       return false;
     }
 
+    function filterPaidQuestions(all, batch, cls) {
+      return all.filter(q => {
+        const track = String(q.track || "").trim().toUpperCase();
+        const code = String(q.test_code || "").trim().toUpperCase();
+        const qBatch = String(q.batch_code || "").trim().toUpperCase();
+        const isPaid = !track || track === "PAID" || code.startsWith("P") || code.startsWith("W");
+        const batchOk = !qBatch || qBatch === batch.toUpperCase();
+        return isPaid && batchOk && matchPaidClass(q, cls);
+      });
+    }
+
     async function loadPaidQuestions() {
       if (!selectedClass) return;
+      stopTimer();
       const batch = document.getElementById("batchCode").value;
       const statusEl = document.getElementById("statusText");
       document.getElementById("qText").textContent = "கேள்விகள் ஏற்றப்படுகின்றன...";
       document.getElementById("qOptions").innerHTML = "";
+      statusEl.textContent = "Loading...";
 
       try {
-        const url = `${SNL_EXEC_URL}?sheet=Weekly_Paid_CBT&t=${Date.now()}`;
-        const res = await fetch(url, { cache: "no-store" });
-        const data = await res.json();
-        const all = Array.isArray(data.questions) ? data.questions : [];
+        // Primary fetch: Weekly_Paid_CBT sheet
+        let res = await fetch(`${SNL_EXEC_URL}?sheet=Weekly_Paid_CBT&_t=${Date.now()}`, { cache: "no-store" });
+        let data = res.ok ? await res.json() : {};
+        let all = Array.isArray(data.questions) ? data.questions : [];
+        let filtered = filterPaidQuestions(all, batch, selectedClass);
 
-        // Keep only PAID / Weekly_Paid_CBT matching 10th or 12th and batch
-        QUESTIONS = all.filter(q => {
-          const track = String(q.track || "").trim().toUpperCase();
-          const code = String(q.test_code || "").trim().toUpperCase();
-          const qBatch = String(q.batch_code || "").trim().toUpperCase();
+        // Fallback fetch: action=questions if Weekly_Paid_CBT returned empty
+        if (!filtered.length) {
+          res = await fetch(`${SNL_EXEC_URL}?action=questions&_t=${Date.now()}`, { cache: "no-store" });
+          if (res.ok) {
+            data = await res.json();
+            all = Array.isArray(data.questions) ? data.questions : [];
+            filtered = filterPaidQuestions(all, batch, selectedClass);
+          }
+        }
 
-          const isPaid = !track || track === "PAID" || code.startsWith("P") || code.startsWith("W");
-          const batchOk = !qBatch || qBatch === batch.toUpperCase();
-          return isPaid && batchOk && matchPaidClass(q, selectedClass);
-        });
-
+        QUESTIONS = filtered;
         currentIdx = 0;
         answers = {};
         statuses = {};
 
         if (!QUESTIONS.length) {
           document.getElementById("qCounter").textContent = "Question No. 0 / 0";
-          document.getElementById("qText").textContent = `${selectedClass} (${batch})-க்கு கேள்விகள் இல்லை.`;
+          document.getElementById("qSubject").textContent = "";
+          document.getElementById("qText").textContent = `${selectedClass} (${batch})-க்கான கேள்விகள் இன்னும் Sheet-ல் சேர்க்கப்படவில்லை.`;
+          document.getElementById("submitBtn").disabled = true;
+          document.getElementById("timerBox").textContent = "Time Left: 00:00";
           statusEl.textContent = "0 questions loaded";
           renderPalette();
           return;
         }
 
+        document.getElementById("submitBtn").disabled = false;
         statuses[0] = "not_answered";
         statusEl.textContent = `${QUESTIONS.length} questions loaded`;
         renderQuestion();
         renderPalette();
+        startTimer();
       } catch (e) {
-        document.getElementById("qText").textContent = "Sheet-ல இருந்து கேள்விகள் எடுக்க முடியவில்லை.";
+        document.getElementById("qText").textContent = "Sheet-லிருந்து கேள்விகள் எடுக்க முடியவில்லை. மீண்டும் Reload கொடுங்க.";
+        document.getElementById("submitBtn").disabled = true;
         statusEl.textContent = "Fetch error";
       }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
     function renderQuestion() {
@@ -369,7 +463,7 @@
       document.getElementById("qOptions").innerHTML = opts.map(o => `
         <label class="opt-row">
           <input type="radio" name="opt" value="${o.k}" ${picked === o.k ? "checked" : ""} onchange="selectOption('${o.k}')" />
-          <span><b>${o.k})</b> ${o.v}</span>
+          <span><b>${o.k})</b> ${escapeHtml(o.v)}</span>
         </label>
       `).join("");
     }
@@ -427,33 +521,73 @@
     }
 
     async function submitExam(isAuto) {
-      if (submitted) return;
+      if (submitted || !QUESTIONS.length) return;
       if (!isAuto && !confirm("Exam-ஐ Submit செய்யலாமா?")) return;
       submitted = true;
-      clearInterval(timerInterval);
+      stopTimer();
 
       let score = 0, wrong = 0, skipped = 0;
-      QUESTIONS.forEach((q, i) => {
+      const reviewHtml = QUESTIONS.map((q, i) => {
         const correct = String(q.answer || "").trim().toUpperCase();
-        if (!answers[i]) skipped++;
-        else if (answers[i] === correct) score++;
+        const picked = answers[i] || "";
+        const isSkipped = !picked;
+        const isOk = !isSkipped && picked === correct;
+
+        if (isSkipped) skipped++;
+        else if (isOk) score++;
         else wrong++;
-      });
+
+        const rowCls = isSkipped ? "skip" : (isOk ? "ok" : "bad");
+        const tagText = isSkipped ? "SKIPPED" : (isOk ? "CORRECT" : "WRONG");
+        return `
+          <div class="review-item ${rowCls}">
+            <strong>Q${i + 1}:</strong><span class="review-tag">${tagText}</span> ${escapeHtml(q.question || q.q || "")}<br/>
+            <span>Your Answer: <b>${isSkipped ? "Not Answered" : picked}</b> | Correct: <b>${correct || "-"}</b></span>
+          </div>
+        `;
+      }).join("");
 
       const total = QUESTIONS.length;
       const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+      const grade = pct >= 80 ? "DISTINCTION" : pct >= 50 ? "GOOD" : "PRACTICE";
       const name = (document.getElementById("studentName").value || "Student").trim();
       const batch = document.getElementById("batchCode").value;
       const mode = `WEEKLY_PAID_${batch}_${selectedClass}`;
+      const nowLabel = new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
 
+      // Hide exam grid & show full Official Scorecard cleanly
+      document.getElementById("metaBar").classList.add("hidden");
+      document.getElementById("examGrid").classList.add("hidden");
       const resCard = document.getElementById("resultCard");
       resCard.classList.remove("hidden");
       resCard.innerHTML = `
-        <h3>Exam Submitted ${isAuto ? "(Auto-Submitted)" : ""}</h3>
-        <p><b>Student:</b> ${name} | <b>Class:</b> ${selectedClass} | <b>Batch:</b> ${batch}</p>
-        <p><b>Score:</b> ${score} / ${total} (${pct}%) | <b>Correct:</b> ${score} | <b>Wrong:</b> ${wrong} | <b>Skipped:</b> ${skipped}</p>
-        <p><b>Mode:</b> ${mode}</p>
+        <div class="sc-banner">
+          <div class="sc-title-group">
+            <div class="sc-kicker">Sri Narayani Lakshmi Tuition Center • Tindivanam</div>
+            <h2>Official Score Card ${isAuto ? "(Auto-Submitted)" : ""}</h2>
+            <div class="sc-meta">${escapeHtml(name)} • Class ${escapeHtml(selectedClass)} • ${escapeHtml(batch)} • ${escapeHtml(nowLabel)}</div>
+          </div>
+          <div class="sc-badge">
+            <strong>${score}/${total}</strong>
+            <span style="font-size:12px;">${pct}%</span><br/>
+            <span class="sc-grade">${grade}</span>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="sc-stats">
+            <div class="sc-stat c"><span>Correct</span><strong>${score}</strong></div>
+            <div class="sc-stat w"><span>Wrong</span><strong>${wrong}</strong></div>
+            <div class="sc-stat s"><span>Skipped</span><strong>${skipped}</strong></div>
+          </div>
+          <div>${reviewHtml}</div>
+          <div class="sc-actions no-print">
+            <button type="button" class="btn btn-success" onclick="window.print()">🖨 Download / Print Scorecard</button>
+            <button type="button" class="btn btn-light" onclick="backToClassPicker()">10th / 12th தேர்வுக்குச் செல்ல</button>
+            <a href="./index.html" class="btn btn-dark">Return to SNL Portal</a>
+          </div>
+        </div>
       `;
+      resCard.scrollIntoView({ behavior: "smooth", block: "start" });
 
       if (SNL_EXEC_URL && !SNL_EXEC_URL.includes("YOUR_APPS_SCRIPT")) {
         try {
