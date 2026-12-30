@@ -1,6 +1,6 @@
 const SESSION_KEY = "snl_student_session_v7";
 const ATT_KEY = "snl_student_attendance_v7";
-const SHEET_WEBHOOK_URL = ""; // கடைசியா Google Sheet webhook சேர்க்கலாம்
+const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbx88YXf8FSWmtYo6PfKyH7o2UhDSRLG2SS_7hCQadIRmiVy2Kevq0m66PUddQDXg6pTYw/exec";
 
 const BATCH_PINS = {
   "6th State Board": "SNL6",
@@ -64,6 +64,16 @@ window.addEventListener("beforeinstallprompt", (e) => {
   if (btn) btn.classList.remove("hide");
 });
 
+function sendToSheet(payload) {
+  if (!SHEET_WEBHOOK_URL) return;
+  fetch(SHEET_WEBHOOK_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  }).catch(() => {});
+}
+
 function getSession() {
   try {
     return JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
@@ -102,6 +112,12 @@ function markAttendance(session) {
   const key = `${session.phone}_${todayKey()}`;
   map[key] = new Date().toLocaleTimeString("ta-IN", { hour: "2-digit", minute: "2-digit" });
   localStorage.setItem(ATT_KEY, JSON.stringify(map));
+  sendToSheet({
+    type: "attendance",
+    name: session.name,
+    phone: session.phone,
+    batch: session.batch
+  });
   renderAttendanceStatus(session);
 }
 
@@ -227,6 +243,12 @@ document.addEventListener("DOMContentLoaded", () => {
       loginAt: new Date().toLocaleString("ta-IN")
     };
     setSession(session);
+    sendToSheet({
+      type: "login",
+      name,
+      phone,
+      batch
+    });
     renderApp();
   });
 
