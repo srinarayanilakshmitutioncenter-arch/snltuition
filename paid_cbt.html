@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sri Narayani Lakshmi Tuition Center — Weekly Paid CBT</title>
-  <meta name="description" content="Sri Narayani Lakshmi Tuition Center Tindivanam — Weekly Paid CBT for Class 10 & Class 12 students with instant Official Scorecard." />
+  <meta name="description" content="Sri Narayani Lakshmi Tuition Center Tindivanam — Weekly Paid CBT for Class 10 &amp; Class 12 students with instant Official Scorecard." />
+  <link rel="canonical" href="https://snltuition.in/paid-cbt.html" />
   <meta name="robots" content="noindex, follow" />
   <style>
     :root {
@@ -174,8 +175,13 @@
     .c-eq { background: #16a34a; }
     .c-clr { background: #dc2626; }
 
+    footer {
+      text-align: center; padding: 20px 14px; font-size: 12px; color: var(--muted);
+    }
+    footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
+
     @media print {
-      header, .no-print, #calcModal, #metaBar, #examGrid { display: none !important; }
+      header, footer, .no-print, #calcModal, #metaBar, #examGrid { display: none !important; }
       body { background: #fff; }
       .scorecard { box-shadow: none; border: 1px solid #cbd5e1; margin: 0; max-width: 100%; }
     }
@@ -301,6 +307,12 @@
     </div>
   </div>
 
+  <footer>
+    © 2026 Sri Narayani Lakshmi Tuition Center, Tindivanam •
+    <a href="./index.html">Home Portal</a> •
+    <a href="mailto:srinarayanilakshmitutioncenter@gmail.com">Support</a>
+  </footer>
+
   <script>
     const RAZORPAY_LINK = "https://pages.razorpay.com/snl-paid-cbt";
     const SNL_EXEC_URL  = "https://script.google.com/macros/s/AKfycbyrH0vsSkROpKXSkdXjiqLTyvt2Jh8mSPNiHtkwBaW2wXAbafiWO6GZ2nJLvmbgHlBl/exec";
@@ -392,13 +404,11 @@
       statusEl.textContent = "Loading...";
 
       try {
-        // Primary fetch: Weekly_Paid_CBT sheet
         let res = await fetch(`${SNL_EXEC_URL}?sheet=Weekly_Paid_CBT&_t=${Date.now()}`, { cache: "no-store" });
         let data = res.ok ? await res.json() : {};
         let all = Array.isArray(data.questions) ? data.questions : [];
         let filtered = filterPaidQuestions(all, batch, selectedClass);
 
-        // Fallback fetch: action=questions if Weekly_Paid_CBT returned empty
         if (!filtered.length) {
           res = await fetch(`${SNL_EXEC_URL}?action=questions&_t=${Date.now()}`, { cache: "no-store" });
           if (res.ok) {
@@ -555,7 +565,6 @@
       const mode = `WEEKLY_PAID_${batch}_${selectedClass}`;
       const nowLabel = new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
 
-      // Hide exam grid & show full Official Scorecard cleanly
       document.getElementById("metaBar").classList.add("hidden");
       document.getElementById("examGrid").classList.add("hidden");
       const resCard = document.getElementById("resultCard");
