@@ -33,6 +33,7 @@
     label{display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:5px}
     input,select{width:100%;padding:12px 13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:14.5px;background:#fff;color:var(--text)}
     input:focus,select:focus{outline:none;border-color:var(--navy2)}
+    .err-msg{margin-top:10px;padding:9px 11px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:12.5px;font-weight:600}
     .primary-btn{width:100%;margin-top:16px;padding:13.5px;border:0;border-radius:13px;background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;font-size:15px;font-weight:800;cursor:pointer}
     .note-foot{margin-top:12px;font-size:11.5px;color:var(--muted);text-align:center}
 
@@ -90,7 +91,7 @@
         </div>
       </div>
 
-      <form id="loginForm">
+      <form id="loginForm" novalidate>
         <div class="field">
           <label for="nameInput">மாணவர் பெயர்</label>
           <input id="nameInput" type="text" placeholder="உதா: கவிதா / கார்த்திக்" required />
@@ -98,7 +99,7 @@
 
         <div class="field">
           <label for="phoneInput">மாணவர் மொபைல் எண் (10 இலக்கம்)</label>
-          <input id="phoneInput" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="9876543210" required />
+          <input id="phoneInput" type="tel" inputmode="numeric" maxlength="13" placeholder="9876543210" required />
         </div>
 
         <div class="field">
@@ -120,7 +121,8 @@
           <input id="pinInput" type="text" maxlength="12" placeholder="உதா: SNL-06 (இல்லையெனில் காலியாக விடலாம்)" />
         </div>
 
-        <button class="primary-btn" type="submit">உள்நுழைக (Open Student App)</button>
+        <div id="loginError" class="err-msg hide"></div>
+        <button id="loginBtn" class="primary-btn" type="submit">உள்நுழைக (Open Student App)</button>
         <div class="note-foot">snltuition.in • AdSense-safe Student Portal</div>
       </form>
     </div>
@@ -219,6 +221,197 @@
     </nav>
   </section>
 
-  <script src="/app/app.js"></script>
+  <script>
+    (function () {
+      const SESSION_KEY = "snl_student_session_v2";
+      const SHEET_WEBHOOK_URL = ""; // விருப்பப்பட்டால் Google Apps Script Web App URL இங்கே போடுங்க
+
+      const NOTICE = {
+        tag: "LIVE UPDATE",
+        title: "6th–12th State Board & NEET/JEE CBT திறந்துள்ளது",
+        body: "தினசரி பயிற்சி மற்றும் சனிக்கிழமை டீம் ஸ்டார் போர்டு அப்டேட்களை இங்கே பார்க்கலாம்."
+      };
+
+      const TEAMS = [
+        { name: "ராயல் ராக்கெட்ஸ்", sub: "Royal Rockets • Team A", stars: 47 },
+        { name: "சிகரங்கள்", sub: "Sikarangal • Team C", stars: 45 },
+        { name: "ஈகிள் லீடர்ஸ்", sub: "Eagle Leaders • Team B", stars: 41 }
+      ];
+
+      let deferredInstallPrompt = null;
+
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const btn = document.getElementById("installBtn");
+        if (btn) btn.classList.remove("hide");
+      });
+
+      function getSession() {
+        try {
+          return JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function setSession(data) {
+        try {
+          localStorage.setItem(SESSION_KEY, JSON.stringify(data));
+        } catch (err) {}
+      }
+
+      function clearSession() {
+        try {
+          localStorage.removeItem(SESSION_KEY);
+        } catch (err) {}
+      }
+
+      function showError(msg) {
+        const box = document.getElementById("loginError");
+        if (!box) return;
+        if (!msg) {
+          box.classList.add("hide");
+          box.textContent = "";
+        } else {
+          box.textContent = msg;
+          box.classList.remove("hide");
+        }
+      }
+
+      function renderTeams() {
+        const box = document.getElementById("teamList");
+        if (!box) return;
+        box.innerHTML = TEAMS.map(function (t, i) {
+          return (
+            '<div class="team-card">' +
+              '<div class="rank">#' + (i + 1) + '</div>' +
+              '<div class="team-info">' +
+                '<div class="team-name">' + t.name + '</div>' +
+                '<div class="team-sub">' + t.sub + '</div>' +
+              '</div>' +
+              '<div class="star-pill">⭐ ' + t.stars + '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll("[data-tab-panel]").forEach(function (el) {
+          el.classList.toggle("hide", el.dataset.tabPanel !== tabName);
+        });
+        document.querySelectorAll("[data-tab-btn]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.tabBtn === tabName);
+        });
+      }
+
+      function renderApp() {
+        const session = getSession();
+        const loginScreen = document.getElementById("loginScreen");
+        const appShell = document.getElementById("appShell");
+
+        if (!session) {
+          loginScreen.classList.remove("hide");
+          appShell.classList.add("hide");
+          return;
+        }
+
+        loginScreen.classList.add("hide");
+        appShell.classList.remove("hide");
+
+        document.getElementById("noticeTag").textContent = NOTICE.tag;
+        document.getElementById("noticeTitle").textContent = NOTICE.title;
+        document.getElementById("noticeBody").textContent = NOTICE.body;
+
+        document.getElementById("hdrName").textContent = session.name || "மாணவர்";
+        document.getElementById("hdrBatch").textContent = session.batch;
+        document.getElementById("welcomeName").textContent = session.name || "மாணவர்";
+        document.getElementById("welcomePhone").textContent = "+91 " + session.phone;
+
+        document.getElementById("profName").textContent = session.name || "-";
+        document.getElementById("profPhone").textContent = "+91 " + session.phone;
+        document.getElementById("profBatch").textContent = session.batch;
+        document.getElementById("profPin").textContent = session.pin || "Standard";
+        document.getElementById("profTime").textContent = session.loginAt;
+
+        renderTeams();
+        switchTab("home");
+      }
+
+      const form = document.getElementById("loginForm");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        showError("");
+
+        const name = document.getElementById("nameInput").value.trim();
+        const rawPhone = document.getElementById("phoneInput").value.replace(/\D/g, "");
+        const phone = rawPhone.length > 10 ? rawPhone.slice(-10) : rawPhone;
+        const batch = document.getElementById("batchInput").value;
+        const pin = document.getElementById("pinInput").value.trim();
+
+        if (!name) {
+          showError("தயவுசெய்து மாணவர் பெயரை உள்ளிடவும்.");
+          return;
+        }
+        if (phone.length !== 10) {
+          showError("சரியான 10-இலக்க மொபைல் எண்ணை உள்ளிடவும்.");
+          return;
+        }
+
+        const session = {
+          name: name,
+          phone: phone,
+          batch: batch,
+          pin: pin,
+          loginAt: new Date().toLocaleString("ta-IN")
+        };
+
+        setSession(session);
+
+        if (SHEET_WEBHOOK_URL) {
+          fetch(SHEET_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: session.name,
+              phone: session.phone,
+              batch: session.batch,
+              pin: session.pin,
+              loginAt: session.loginAt,
+              iso: new Date().toISOString()
+            })
+          }).catch(function () {});
+        }
+
+        renderApp();
+      });
+
+      document.querySelectorAll("[data-tab-btn]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchTab(btn.dataset.tabBtn);
+        });
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", function () {
+        clearSession();
+        renderApp();
+      });
+
+      document.getElementById("installBtn").addEventListener("click", async function () {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        document.getElementById("installBtn").classList.add("hide");
+      });
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/app/sw.js").catch(function () {});
+      }
+
+      renderApp();
+    })();
+  </script>
 </body>
 </html>
