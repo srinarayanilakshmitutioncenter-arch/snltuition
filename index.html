@@ -22,7 +22,7 @@
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&family=Noto+Serif+Tamil:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <!-- AdSense Script: Custom domain approval கிடைச்சதும் ca-pub ID மாத்தி uncomment செய்யவும்
+  <!-- AdSense Script: Approval கிடைச்சதும் ca-pub ID மாத்தி uncomment செய்யவும்
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
   -->
   <script type="application/ld+json">
@@ -30,14 +30,19 @@
       "@context": "https://schema.org",
       "@type": "EducationalOrganization",
       "name": "Sri Narayani Lakshmi Tuition Center",
+      "url": "https://snltuition.in/",
+      "email": "srinarayanilakshmitutioncenter@gmail.com",
+      "telephone": "+91-79042-76876",
+      "areaServed": "Tindivanam",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Tindivanam",
         "addressRegion": "Tamil Nadu",
         "addressCountry": "IN"
       },
-      "email": "srinarayanilakshmitutioncenter@gmail.com",
-      "url": "https://snltuition.in/"
+      "sameAs": [
+        "https://www.youtube.com/@SriNarayaniLakshmiTuition"
+      ]
     }
   </script>
   <style>
@@ -69,7 +74,7 @@
     body {
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       font-size: 16px;
       overflow-x: hidden;
     }
@@ -449,9 +454,9 @@
     .study-box.s12 { border-left: 5px solid var(--accent-dark); }
     .study-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
     .study-head strong { color: var(--primary); font-size: 1rem; }
-    .coming-badge {
-      background: #fef3c7;
-      color: #92400e;
+    .track-badge {
+      background: #eff6ff;
+      color: var(--primary);
       font-size: 0.74rem;
       font-weight: 800;
       padding: 3px 10px;
@@ -459,6 +464,11 @@
       white-space: nowrap;
     }
     .study-box p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+
+    .faq-list { display: grid; gap: 10px; margin-top: 10px; }
+    .faq-item { border: 1px solid #dbe4f0; border-radius: 10px; padding: 12px 14px; background: #f8fafc; }
+    .faq-item summary { cursor: pointer; font-weight: 800; color: var(--primary); font-size: 0.94rem; }
+    .faq-item p { margin: 8px 0 0; font-size: 0.88rem; color: var(--muted); }
 
     .faculty-wrap {
       background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
@@ -574,8 +584,8 @@
     }
     .snl-close-btn { background: transparent; border: none; color: #64748b; font-size: 0.88rem; cursor: pointer; margin-left: auto; }
     .snl-teacher-btn {
-      width: 60px;
-      height: 60px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       border: 3px solid var(--accent);
       background: linear-gradient(180deg, #eff6ff, #dbeafe);
@@ -584,12 +594,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: snlWalkBob 2.3s ease-in-out infinite;
       flex-shrink: 0;
-    }
-    @keyframes snlWalkBob {
-      0%, 100% { transform: translateY(0) translateX(0); }
-      50% { transform: translateY(-6px) translateX(-3px); }
     }
 
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 999; align-items: center; justify-content: center; padding: 14px; }
@@ -696,7 +701,7 @@
         <div class="info-grid">
           <div class="info-box">
             <h4>School Tuition (Class 6–12)</h4>
-            <p>Tamil Nadu State Board Science, Chemistry, Physics &amp; Maths பாடங்களுக்கான தொடர் பயிற்சி மற்றும் பொதுத் தேர்வு Revision.</p>
+            <p>Tamil Nadu State Board Science, Chemistry, Physics &amp; Maths பாடங்களுக்கான தொடர் பயிற்சி, numericals மற்றும் பொதுத் தேர்வு Revision.</p>
           </div>
           <div class="info-box">
             <h4>Daily &amp; Weekly CBT Tests</h4>
@@ -878,17 +883,17 @@
         <div class="study-grid">
           <div class="study-box s10">
             <div class="study-head">
-              <strong>10th Study Material</strong>
-              <span class="coming-badge">Coming Soon</span>
+              <strong>10th Study Focus</strong>
+              <span class="track-badge">SSLC Board</span>
             </div>
-            <p>Science &amp; Maths முக்கிய வினாக்கள் மற்றும் பொதுத் தேர்வு தொகுப்பு விரைவில்.</p>
+            <p>Science (Physics, Chemistry, Biology) &amp; Mathematics முக்கிய வினாக்கள், formula sheets மற்றும் PYQ practice.</p>
           </div>
           <div class="study-box s12">
             <div class="study-head">
-              <strong>12th Study Material</strong>
-              <span class="coming-badge">Coming Soon</span>
+              <strong>12th Study Focus</strong>
+              <span class="track-badge">HSC +2 Board</span>
             </div>
-            <p>Physics &amp; Chemistry முக்கிய வினாக்கள் மற்றும் Revision தொகுப்பு விரைவில்.</p>
+            <p>Physics, Chemistry &amp; Maths chapter-wise numericals, organic mechanisms மற்றும் 50Q CBT revision.</p>
           </div>
         </div>
 
@@ -940,6 +945,26 @@
       </div>
     </section>
 
+    <section id="faq">
+      <div class="card">
+        <h2 class="section-title" style="margin-bottom:6px;">❓ அடிக்கடி கேட்கப்படும் கேள்விகள் (FAQ)</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Daily Free CBT மற்றும் Weekly Paid CBT எப்படி வேலை செய்கிறது?</summary>
+            <p>Daily Free CBT-ல் Class 6–12, NEET மற்றும் JEE மாணவர்கள் இலவசமாகப் பயிற்சி செய்யலாம். 10ஆம் &amp; 12ஆம் வகுப்பு Weekly Paid CBT (Mon &amp; Thu) 50-கேள்வி மதிப்பீட்டையும் உடனடி ஸ்கோர்கார்டையும் வழங்குகிறது.</p>
+          </details>
+          <details class="faq-item">
+            <summary>திண்டிவனத்தில் நேரடி வகுப்புகள் மற்றும் சேர்க்கை விவரங்கள் என்ன?</summary>
+            <p>மாணவர்கள் கீழே உள்ள Admission Form அல்லது WhatsApp மூலம் தொடர்பு கொண்டு வகுப்பு நேரங்கள், கட்டணம் மற்றும் பாடத்திட்ட விவரங்களைப் பெறலாம்.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Previous Year Question Papers எந்தெந்த வகுப்புகளுக்குக் கிடைக்கும்?</summary>
+            <p>Master Sheet-ல் இணைக்கப்பட்ட Class 6 முதல் 12 வரையிலான State Board papers மற்றும் NEET / JEE பயிற்சித் தாள்களை ஆண்டு வாரியாகப் பார்க்கலாம்.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section id="contact">
       <div class="card" style="text-align: center;">
         <h3>📞 Contact &amp; Admissions • தொடர்புக்கு</h3>
@@ -965,7 +990,7 @@
       </div>
     </div>
     <button type="button" class="snl-teacher-btn" onclick="cycleMascotTip()" aria-label="Teacher Guide">
-      <svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <circle cx="32" cy="20" r="10" fill="#f5c6a5" stroke="#0f2952" stroke-width="2"/>
         <path d="M21 17c2-7 20-7 22 0" fill="#0f2952"/>
         <circle cx="28.5" cy="20" r="1.5" fill="#0f2952"/>
@@ -1059,7 +1084,9 @@
 
     function safeUrl(url) {
       const t = String(url || "").trim();
-      return /^https?:\/\//i.test(t) ? t : "#";
+      if (/^https?:\/\//i.test(t)) return t;
+      if (/^[a-z0-9._-]+\.html(\?.*)?$/i.test(t)) return t;
+      return "#";
     }
 
     function formatTrackLabel(cls) {
@@ -1131,7 +1158,7 @@
     const SNL_TIPS = [
       { text: "Weekly Paid CBT கிளிக் பண்ணி 50 கேள்வி டெஸ்ட் எழுதுங்க!", label: "CBT →", href: "paid-cbt.html?paid=1" },
       { text: "தினம் ஒரு திருக்குறள் படிங்க; கீழே Live Class & YouTube இருக்கு.", label: "பார்க்க →", href: "#live-classes" },
-      { text: "10th & 12th Study Material விரைவில் (Coming Soon).", label: "மேலே →", href: "#cbt-portal" }
+      { text: "TN 10 & 12 PYQ Papers மற்றும் FAQ கீழே இருக்கு.", label: "பாருங்க →", href: "#faq" }
     ];
     let snlTipIdx = 0;
     function cycleMascotTip() {
@@ -1145,6 +1172,7 @@
     function hideMascot() {
       const m = document.getElementById("snlMascot");
       if (m) m.style.display = "none";
+      try { localStorage.setItem("snl_mascot_hidden", "1"); } catch (_) {}
     }
 
     function extractYouTubeId(input) {
@@ -1278,9 +1306,9 @@
     function openPolicyModal(mode) {
       const titleEl = document.getElementById("policyModalTitle");
       if (titleEl) {
-        titleEl.textContent = mode === "contact"
-          ? "Policies, Support & Contact — SNL Tuition"
-          : "Privacy Policy & Terms — SNL Tuition";
+        if (mode === "contact") titleEl.textContent = "Policies, Support & Contact — SNL Tuition";
+        else if (mode === "terms") titleEl.textContent = "Terms of Use — SNL Tuition";
+        else titleEl.textContent = "Privacy Policy & Terms — SNL Tuition";
       }
       document.getElementById("policyModal").classList.add("open");
     }
@@ -1445,6 +1473,13 @@
     }
 
     function fetchPapersFromSheet() { syncMasterPortal(); }
+
+    try {
+      if (localStorage.getItem("snl_mascot_hidden") === "1") {
+        const m = document.getElementById("snlMascot");
+        if (m) m.style.display = "none";
+      }
+    } catch (_) {}
 
     updateHeaderClock();
     setInterval(updateHeaderClock, 1000);
