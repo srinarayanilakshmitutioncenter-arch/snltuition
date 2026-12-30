@@ -4,11 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SNL Daily Free CBT Portal | Sri Narayani Lakshmi Tuition Center</title>
-  <meta name="description" content="Sri Narayani Lakshmi Tuition Center Tindivanam — Free Daily Computer-Based Test (CBT) for Classes 6 to 12, JEE & NEET students." />
+  <meta name="description" content="Sri Narayani Lakshmi Tuition Center Tindivanam — Free Daily Computer-Based Test (CBT) for Classes 6 to 12, JEE &amp; NEET students." />
+  <link rel="canonical" href="https://snltuition.in/daily-cbt.html" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="SNL Daily Free CBT Portal" />
-  <meta property="og:description" content="Practice daily free online CBT exams for Class 6–12, JEE & NEET with instant scorecard." />
+  <meta property="og:description" content="Practice daily free online CBT exams for Class 6–12, JEE &amp; NEET with instant scorecard." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://snltuition.in/daily-cbt.html" />
+  <meta property="og:image" content="https://snltuition.in/logo.png" />
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; }
@@ -154,12 +157,20 @@
       text-align: center;
     }
 
+    footer {
+      text-align: center;
+      padding: 20px 14px;
+      font-size: 12px;
+      color: #64748b;
+    }
+    footer a { color: #2563eb; text-decoration: none; font-weight: 600; }
+
     @media (max-width: 800px) {
       .wrap { grid-template-columns: 1fr; }
       .sc-stats { grid-template-columns: 1fr; }
     }
     @media print {
-      .topbar, .fb-box, .no-print, #proctorBar, .ad-slot { display: none !important; }
+      .topbar, footer, .fb-box, .no-print, #proctorBar, .ad-slot { display: none !important; }
       body { background: #fff; }
       .scorecard { box-shadow: none; border: 1px solid #cbd5e1; }
     }
@@ -254,6 +265,12 @@
       </div>
     </div>
   </section>
+
+  <footer>
+    © 2026 Sri Narayani Lakshmi Tuition Center, Tindivanam •
+    <a href="./index.html">Home Portal</a> •
+    <a href="mailto:srinarayanilakshmitutioncenter@gmail.com">Support</a>
+  </footer>
 
   <script>
     const SNL_EXEC_URL = "https://script.google.com/macros/s/AKfycbyrH0vsSkROpKXSkdXjiqLTyvt2Jh8mSPNiHtkwBaW2wXAbafiWO6GZ2nJLvmbgHlBl/exec";
@@ -540,7 +557,6 @@
 
         let finalList = filterByClassOrTrack(normalized, studentClass, testCode);
 
-        // If a specific class (like 6/7/8) has no questions added yet, stop timer cleanly & show message
         if (!finalList.length) {
           QUESTIONS.length = 0;
           clearInterval(iv);
