@@ -1,4 +1,4 @@
-const CACHE = "snl-app-v2";
+const CACHE = "snl-app-v8";
 const ASSETS = [
   "/app/",
   "/app/index.html",
