@@ -195,7 +195,7 @@
   <script>
     const SESSION_KEY = "snl_session_v8";
     const ATT_KEY = "snl_att_v8";
-    const SHEET_URL = "https://script.google.com/macros/s/AKfycbx88YXf8FSWmtYo6PfKyH7o2UhDSRLG2SS_7hCQadIRmiVy2Kevq0m66PUddQDXg6pTYw/exec";
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbyxgRPkvte9B6S-RfbA-QcuftO2D96CltizqNHMuZ3M3qQOsNSvDeAUlWz_5lLI1ztmdA/exec";
     const PINS = {
       "6th State Board": "SNL6",
       "7th State Board": "SNL7",
@@ -225,7 +225,8 @@
       fetch(SHEET_URL, {
         method: "POST",
         mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       }).catch(()=>{});
     }
