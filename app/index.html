@@ -195,6 +195,7 @@
   <script>
     const SESSION_KEY = "snl_session_v8";
     const ATT_KEY = "snl_att_v8";
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbx88YXf8FSWmtYo6PfKyH7o2UhDSRLG2SS_7hCQadIRmiVy2Kevq0m66PUddQDXg6pTYw/exec";
     const PINS = {
       "6th State Board": "SNL6",
       "7th State Board": "SNL7",
@@ -218,6 +219,16 @@
       "11th State Board": ["Chemistry — Mole Concept & Unit 2", "Physics — Kinematics"],
       "12th State Board": ["Chemistry — Coordination & Electrochemistry", "Physics — Electrostatics"]
     };
+
+    function sendToSheet(payload){
+      if(!SHEET_URL) return;
+      fetch(SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(()=>{});
+    }
 
     function showErr(msg){
       const b = document.getElementById("errBox");
@@ -288,7 +299,9 @@
       if(!name){ showErr("மாணவர் பெயரை உள்ளிடவும்."); return; }
       if(phone.length !== 10){ showErr("சரியான 10-இலக்க மொபைல் எண்ணை உள்ளிடவும்."); return; }
       if(pin !== PINS[batch]){ showErr("தவறான PIN! ("+batch+"-க்கு "+PINS[batch]+" போடவும்)"); return; }
-      localStorage.setItem(SESSION_KEY, JSON.stringify({name, phone, batch, loginAt: new Date().toLocaleString("ta-IN")}));
+      const session = {name, phone, batch, loginAt: new Date().toLocaleString("ta-IN")};
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      sendToSheet({ type: "login", name, phone, batch });
       render();
     });
 
@@ -298,6 +311,7 @@
       const map = getAtt();
       map[s.phone+"_"+todayKey()] = new Date().toLocaleTimeString("ta-IN",{hour:"2-digit",minute:"2-digit"});
       localStorage.setItem(ATT_KEY, JSON.stringify(map));
+      sendToSheet({ type: "attendance", name: s.name, phone: s.phone, batch: s.batch });
       renderAtt(s);
     });
 
