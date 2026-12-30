@@ -1,10 +1,10 @@
 {
-  "id": "/",
+  "id": "https://snltuition.in/",
   "name": "Sri Narayani Lakshmi Tuition Center",
   "short_name": "SNL Tuition",
   "lang": "ta",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "https://snltuition.in/?source=pwa",
+  "scope": "https://snltuition.in/",
   "display": "standalone",
   "background_color": "#0f2952",
   "theme_color": "#0f2952",
@@ -19,7 +19,13 @@
       "src": "/logo.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
