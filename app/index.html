@@ -148,8 +148,8 @@
             <span id="attStatus" class="att-badge pending"></span>
             <button id="attBtn" class="att-btn" type="button">Mark Today's Attendance</button>
           </div>
-          <a class="tile" href="/daily-cbt.html"><div>Daily Free CBT<small>6th–12th தினசரி பயிற்சித் தேர்வு</small></div><span class="go">திறக்க →</span></a>
-          <a class="tile" href="/cbt.html"><div>Mock CBT (State Board)<small>முழு நேர மாதிரித் தேர்வுகள்</small></div><span class="go">திறக்க →</span></a>
+          <a class="tile" data-cbt="daily" href="/daily-cbt.html"><div>Daily Free CBT<small>6th–12th தினசரி பயிற்சித் தேர்வு</small></div><span class="go">திறக்க →</span></a>
+          <a class="tile" data-cbt="mock" href="/cbt.html"><div>Mock CBT (State Board)<small>முழு நேர மாதிரித் தேர்வுகள்</small></div><span class="go">திறக்க →</span></a>
         </div>
       </div>
 
@@ -160,9 +160,9 @@
       <div data-tab-panel="cbt" class="hide">
         <div class="card">
           <h3>CBT Test Portal</h3>
-          <a class="tile" href="/daily-cbt.html"><div>Daily Free Practice<small>தினசரி இலவச CBT</small></div><span class="go">Start →</span></a>
-          <a class="tile" href="/cbt.html"><div>Full Mock Test<small>State Board மாதிரித் தேர்வு</small></div><span class="go">Start →</span></a>
-          <a class="tile" href="/paid-cbt.html"><div>Weekly Paid CBT<small>சிறப்புத் தேர்வுத் தொடர்</small></div><span class="go">Start →</span></a>
+          <a class="tile" data-cbt="daily" href="/daily-cbt.html"><div>Daily Free Practice<small>தினசரி இலவச CBT</small></div><span class="go">Start →</span></a>
+          <a class="tile" data-cbt="mock" href="/cbt.html"><div>Full Mock Test<small>State Board மாதிரித் தேர்வு</small></div><span class="go">Start →</span></a>
+          <a class="tile" data-cbt="paid" href="/paid-cbt.html"><div>Weekly Paid CBT<small>சிறப்புத் தேர்வுத் தொடர்</small></div><span class="go">Start →</span></a>
         </div>
       </div>
 
@@ -193,7 +193,7 @@
   </section>
 
   <script>
-    const SESSION_KEY = "snl_session_v8";
+    const SESSION_KEY = "snl_session_v9";
     const ATT_KEY = "snl_att_v8";
     const SHEET_URL = "https://script.google.com/macros/s/AKfycbyxgRPkvte9B6S-RfbA-QcuftO2D96CltizqNHMuZ3M3qQOsNSvDeAUlWz_5lLI1ztmdA/exec";
     const PINS = {
@@ -204,6 +204,15 @@
       "10th State Board": "SNL10",
       "11th State Board": "SNL11",
       "12th State Board": "SNL12"
+    };
+    const CLS_PARAM = {
+      "6th State Board": "6",
+      "7th State Board": "7",
+      "8th State Board": "8",
+      "9th State Board": "9",
+      "10th State Board": "10",
+      "11th State Board": "11",
+      "12th State Board": "12"
     };
     const TEAMS = [
       { name: "ராயல் ராக்கெட்ஸ்", sub: "Royal Rockets • Team A", stars: 0 },
@@ -219,6 +228,9 @@
       "11th State Board": ["Chemistry — Mole Concept & Unit 2", "Physics — Kinematics"],
       "12th State Board": ["Chemistry — Coordination & Electrochemistry", "Physics — Electrostatics"]
     };
+
+    // ஒவ்வொரு Open / Reload-லயும் தானா Logout ஆக
+    try { localStorage.removeItem(SESSION_KEY); } catch {}
 
     function sendToSheet(payload){
       if(!SHEET_URL) return;
@@ -240,6 +252,14 @@
     function getSession(){ try{ return JSON.parse(localStorage.getItem(SESSION_KEY)||"null"); }catch{ return null; } }
     function todayKey(){ return new Date().toISOString().slice(0,10); }
     function getAtt(){ try{ return JSON.parse(localStorage.getItem(ATT_KEY)||"{}"); }catch{ return {}; } }
+
+    function updateCbtLinks(batch){
+      const cls = CLS_PARAM[batch] || "10";
+      document.querySelectorAll("a[data-cbt]").forEach(a=>{
+        const base = a.getAttribute("href").split("?")[0];
+        a.setAttribute("href", `${base}?cls=${cls}`);
+      });
+    }
 
     function renderAtt(s){
       const map = getAtt();
@@ -284,6 +304,7 @@
       document.getElementById("profBatch").textContent = s.batch;
       document.getElementById("profTime").textContent = s.loginAt;
 
+      updateCbtLinks(s.batch);
       const list = NOTES[s.batch] || NOTES["10th State Board"];
       document.getElementById("hwList").innerHTML = list.map(x=>`<div class="hw-item"><div class="hw-title">${x}</div><div class="hw-meta">State Board • Class Notes</div></div>`).join("");
       document.getElementById("teamList").innerHTML = TEAMS.map((t,i)=>`<div class="team-card"><div class="rank">#${i+1}</div><div class="team-info"><div class="team-name">${t.name}</div><div class="team-sub">${t.sub}</div></div><div class="star-pill">⭐ ${t.stars}</div></div>`).join("");
@@ -314,6 +335,10 @@
       localStorage.setItem(ATT_KEY, JSON.stringify(map));
       sendToSheet({ type: "attendance", name: s.name, phone: s.phone, batch: s.batch });
       renderAtt(s);
+    });
+
+    window.addEventListener("pagehide", ()=>{
+      try { localStorage.removeItem(SESSION_KEY); } catch {}
     });
 
     document.querySelectorAll("[data-tab-btn]").forEach(b=>b.addEventListener("click", ()=>switchTab(b.dataset.tabBtn)));
