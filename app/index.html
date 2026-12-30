@@ -8,85 +8,66 @@
   <meta name="theme-color" content="#0f2952" />
   <style>
     :root{
-      --navy:#0f2952;
-      --navy2:#1e40af;
-      --accent:#f59e0b;
-      --bg:#eef2f7;
-      --card:#ffffff;
-      --text:#0f172a;
-      --muted:#64748b;
-      --border:#e2e8f0;
+      --navy:#0f2952;--navy2:#1e40af;--accent:#f59e0b;
+      --bg:#eef2f7;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
     }
     *{box-sizing:border-box}
     body{margin:0;font-family:"Noto Sans Tamil",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
     .hide{display:none!important}
-
     .login-wrap{min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(155deg,#091936 0%,#0f2952 55%,#1d4ed8 100%)}
     .login-card{width:100%;max-width:440px;background:var(--card);border-radius:22px;padding:24px;box-shadow:0 24px 55px rgba(0,0,0,.32)}
     .brand{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)}
     .brand img{width:54px;height:54px;border-radius:14px;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
-    .brand-title{font-weight:800;font-size:15px;color:var(--navy);line-height:1.35;word-break:break-word}
+    .brand-title{font-weight:800;font-size:15px;color:var(--navy);line-height:1.35}
     .brand-sub{font-size:12px;color:var(--muted);margin-top:3px}
     .field{margin-top:12px}
     label{display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:5px}
     input,select{width:100%;padding:12px 13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:14.5px;background:#fff;color:var(--text)}
     .primary-btn{width:100%;margin-top:18px;padding:13.5px;border:0;border-radius:13px;background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;font-size:15px;font-weight:800;cursor:pointer}
-    .note-foot{margin-top:12px;font-size:11.5px;color:var(--muted);text-align:center}
-
+    .err-msg{margin-top:10px;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;padding:10px;border-radius:10px;font-size:13px;font-weight:700}
     .shell{min-height:100vh;display:flex;flex-direction:column;padding-bottom:82px}
     .topbar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
     .topbar-left{display:flex;gap:10px;align-items:center;min-width:0}
     .topbar img{width:38px;height:38px;border-radius:10px;object-fit:cover;flex-shrink:0}
-    .topbar-title{font-weight:800;font-size:13px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .topbar-title{font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .topbar-sub{font-size:11px;opacity:.85}
-    .batch-pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
-
+    .batch-pill{background:rgba(255,255,255,.16);padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
     .content{width:100%;max-width:600px;margin:0 auto;padding:14px;display:grid;gap:12px}
     .hero-banner{background:linear-gradient(135deg,#0f2952 0%,#1d4ed8 100%);color:#fff;border-radius:18px;padding:18px}
     .tag{display:inline-block;background:var(--accent);color:#0f172a;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px}
     .hero-title{font-size:17px;font-weight:800;margin:8px 0 4px}
     .hero-meta{font-size:12.5px;opacity:.92}
-
     .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
     .stat-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;text-align:center}
     .stat-val{font-size:16px;font-weight:800;color:var(--navy)}
     .stat-lbl{font-size:11px;color:var(--muted);margin-top:2px}
-
     .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
     .card h3{margin:0 0 8px;font-size:15.5px;color:var(--navy)}
     .notice-box{background:#fffbeb;border:1px solid #fde68a;border-radius:13px;padding:12px}
     .notice-title{font-weight:800;font-size:13.5px;color:#92400e}
     .notice-body{font-size:12.5px;color:#78350f;margin-top:4px}
-
     .att-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
     .att-badge{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
     .att-badge.ok{background:#dcfce7;color:#166534}
     .att-badge.pending{background:#fee2e2;color:#991b1b}
     .att-btn{border:0;border-radius:10px;background:var(--navy);color:#fff;padding:9px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
-    .att-btn:disabled{opacity:.65;cursor:default}
-
+    .att-btn:disabled{opacity:.65}
     .hw-item{padding:11px 0;border-bottom:1px solid var(--border)}
     .hw-item:last-child{border-bottom:0}
-    .hw-title{font-weight:700;font-size:13.5px;color:var(--text)}
+    .hw-title{font-weight:700;font-size:13.5px}
     .hw-meta{font-size:11.5px;color:var(--muted);margin-top:2px}
-
     .tile{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--text);background:#f8fafc;border:1px solid var(--border);padding:14px;border-radius:13px;font-weight:700;margin-top:10px}
-    .tile small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;margin-top:2px}
-    .go{color:var(--navy2);font-size:13px;font-weight:800;white-space:nowrap;margin-left:10px}
-
+    .tile small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+    .go{color:var(--navy2);font-size:13px;font-weight:800}
     .team-card{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
     .team-card:last-child{border-bottom:0}
-    .rank{width:30px;height:30px;border-radius:9px;background:#eff6ff;color:var(--navy);font-weight:800;font-size:13px;display:grid;place-items:center;flex-shrink:0}
-    .team-info{flex:1;min-width:0}
+    .rank{width:30px;height:30px;border-radius:9px;background:#eff6ff;color:var(--navy);font-weight:800;font-size:13px;display:grid;place-items:center}
+    .team-info{flex:1}
     .team-name{font-weight:800;font-size:14px;color:var(--navy)}
     .team-sub{font-size:11.5px;color:var(--muted)}
-    .star-pill{background:#fef3c7;color:#92400e;padding:6px 11px;border-radius:999px;font-weight:800;font-size:12.5px;white-space:nowrap}
-
-    .meta-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13.5px}
-    .meta-row:last-of-type{border-bottom:0}
-    .install-btn{width:100%;margin-top:12px;padding:12px;border:0;border-radius:12px;background:var(--navy2);color:#fff;font-weight:800;cursor:pointer}
-    .danger-btn{width:100%;margin-top:10px;padding:12px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;border-radius:12px;font-weight:800;cursor:pointer}
-
+    .star-pill{background:#fef3c7;color:#92400e;padding:6px 11px;border-radius:999px;font-weight:800;font-size:12.5px}
+    .meta-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:13.5px}
+    .danger-btn{width:100%;margin-top:12px;padding:12px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;border-radius:12px;font-weight:800;cursor:pointer}
     .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);z-index:30}
     .nav-btn{border:0;background:none;padding:11px 2px;font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer}
     .nav-btn.active{color:var(--navy);border-top:3px solid var(--navy);background:#f8fafc}
@@ -103,20 +84,18 @@
         </div>
       </div>
 
-      <form id="loginForm">
+      <form id="loginForm" action="javascript:void(0)" novalidate>
         <div class="field">
           <label for="nameInput">மாணவர் பெயர்</label>
           <input id="nameInput" type="text" placeholder="உதா: கவிதா / கார்த்திக்" required />
         </div>
-
         <div class="field">
           <label for="phoneInput">மாணவர் மொபைல் எண் (10 இலக்கம்)</label>
-          <input id="phoneInput" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="9876543210" required />
+          <input id="phoneInput" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" required />
         </div>
-
         <div class="field">
           <label for="batchInput">வகுப்பு / பேட்ச்</label>
-          <select id="batchInput" required>
+          <select id="batchInput">
             <option value="6th State Board">6th Standard (State Board)</option>
             <option value="7th State Board">7th Standard (State Board)</option>
             <option value="8th State Board">8th Standard (State Board)</option>
@@ -126,14 +105,12 @@
             <option value="12th State Board">12th Standard (State Board)</option>
           </select>
         </div>
-
         <div class="field">
           <label for="pinInput">வகுப்பு PIN (டியூஷன் கொடுத்தது)</label>
-          <input id="pinInput" type="password" maxlength="12" placeholder="உதா: SNL10" required />
+          <input id="pinInput" type="text" maxlength="12" placeholder="உதா: SNL10" required />
         </div>
-
-        <button class="primary-btn" type="submit">உள்நுழைக (Open Classroom)</button>
-        <div class="note-foot">snltuition.in • 6th–12th Student Portal</div>
+        <div id="errBox" class="err-msg hide"></div>
+        <button class="primary-btn" id="loginBtn" type="button">உள்நுழைக (Open Classroom)</button>
       </form>
     </div>
   </section>
@@ -153,53 +130,31 @@
     <main class="content">
       <div data-tab-panel="home">
         <div class="hero-banner">
-          <span class="tag" id="noticeTag"></span>
+          <span class="tag">LIVE CLASSROOM</span>
           <div class="hero-title">வணக்கம், <span id="welcomeName"></span>!</div>
           <div class="hero-meta">இணைந்த எண்: <span id="welcomePhone"></span> • திண்டிவனம்</div>
         </div>
-
         <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-val" id="attDaysCount">0 நாள்</div>
-            <div class="stat-lbl">Attendance</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val">3 Teams</div>
-            <div class="stat-lbl">Star Board</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val">CBT</div>
-            <div class="stat-lbl">Daily Tests</div>
-          </div>
+          <div class="stat-box"><div class="stat-val" id="attDaysCount">0 நாள்</div><div class="stat-lbl">Attendance</div></div>
+          <div class="stat-box"><div class="stat-val">3 Teams</div><div class="stat-lbl">Star Board</div></div>
+          <div class="stat-box"><div class="stat-val">CBT</div><div class="stat-lbl">Daily Tests</div></div>
         </div>
-
         <div class="card">
           <div class="notice-box">
-            <div class="notice-title" id="noticeTitle"></div>
-            <div class="notice-body" id="noticeBody"></div>
+            <div class="notice-title">6th–12th State Board CBT & Notes திறந்துள்ளது</div>
+            <div class="notice-body">தினசரி வருகைப்பதிவு, வீட்டுப்பாடம், CBT தேர்வுகள் மற்றும் சனிக்கிழமை டீம் ஸ்டார்களை ஒரே இடத்தில் பாருங்கள்.</div>
           </div>
-
           <div class="att-row">
             <span id="attStatus" class="att-badge pending"></span>
             <button id="attBtn" class="att-btn" type="button">Mark Today's Attendance</button>
           </div>
-
-          <a class="tile" href="/daily-cbt.html">
-            <div>Daily Free CBT<small>6th–12th தினசரி பயிற்சித் தேர்வு</small></div>
-            <span class="go">திறக்க →</span>
-          </a>
-          <a class="tile" href="/cbt.html">
-            <div>Mock CBT (State Board)<small>முழு நேர மாதிரித் தேர்வுகள்</small></div>
-            <span class="go">திறக்க →</span>
-          </a>
+          <a class="tile" href="/daily-cbt.html"><div>Daily Free CBT<small>6th–12th தினசரி பயிற்சித் தேர்வு</small></div><span class="go">திறக்க →</span></a>
+          <a class="tile" href="/cbt.html"><div>Mock CBT (State Board)<small>முழு நேர மாதிரித் தேர்வுகள்</small></div><span class="go">திறக்க →</span></a>
         </div>
       </div>
 
       <div data-tab-panel="homework" class="hide">
-        <div class="card">
-          <h3>Classwork & Homework</h3>
-          <div id="hwList"></div>
-        </div>
+        <div class="card"><h3>Classwork & Homework</h3><div id="hwList"></div></div>
       </div>
 
       <div data-tab-panel="cbt" class="hide">
@@ -212,10 +167,7 @@
       </div>
 
       <div data-tab-panel="teams" class="hide">
-        <div class="card">
-          <h3>Saturday Star Board</h3>
-          <div id="teamList"></div>
-        </div>
+        <div class="card"><h3>Saturday Star Board</h3><div id="teamList"></div></div>
       </div>
 
       <div data-tab-panel="profile" class="hide">
@@ -225,8 +177,6 @@
           <div class="meta-row"><span>மொபைல்</span><strong id="profPhone"></strong></div>
           <div class="meta-row"><span>வகுப்பு</span><strong id="profBatch"></strong></div>
           <div class="meta-row"><span>Last Login</span><span id="profTime"></span></div>
-
-          <button id="installBtn" class="install-btn hide" type="button">Install App (Home Screen)</button>
           <a class="tile" href="/"><div>Website Home (snltuition.in)<small>முழுத் தளத்தைப் பார்க்க</small></div><span class="go">Visit →</span></a>
           <button id="logoutBtn" class="danger-btn" type="button">Logout</button>
         </div>
@@ -242,6 +192,118 @@
     </nav>
   </section>
 
-  <script src="/app/app.js"></script>
+  <script>
+    const SESSION_KEY = "snl_session_v8";
+    const ATT_KEY = "snl_att_v8";
+    const PINS = {
+      "6th State Board": "SNL6",
+      "7th State Board": "SNL7",
+      "8th State Board": "SNL8",
+      "9th State Board": "SNL9",
+      "10th State Board": "SNL10",
+      "11th State Board": "SNL11",
+      "12th State Board": "SNL12"
+    };
+    const TEAMS = [
+      { name: "ராயல் ராக்கெட்ஸ்", sub: "Royal Rockets • Team A", stars: 0 },
+      { name: "ஈகிள் லீடர்ஸ்", sub: "Eagle Leaders • Team B", stars: 0 },
+      { name: "சிகரங்கள்", sub: "Sikarangal • Team C", stars: 0 }
+    ];
+    const NOTES = {
+      "6th State Board": ["Science — Measurement Notes", "Maths — Fractions Practice"],
+      "7th State Board": ["Science — Matter Around Us", "Maths — Integers Drill"],
+      "8th State Board": ["Science — Force & Pressure", "Maths — Algebraic Expressions"],
+      "9th State Board": ["Science — Atomic Structure", "Maths — Polynomials"],
+      "10th State Board": ["Science — Chemical Reactions & Animals", "Maths — Trigonometry"],
+      "11th State Board": ["Chemistry — Mole Concept & Unit 2", "Physics — Kinematics"],
+      "12th State Board": ["Chemistry — Coordination & Electrochemistry", "Physics — Electrostatics"]
+    };
+
+    function showErr(msg){
+      const b = document.getElementById("errBox");
+      b.textContent = msg;
+      b.classList.remove("hide");
+    }
+    function hideErr(){ document.getElementById("errBox").classList.add("hide"); }
+    function getSession(){ try{ return JSON.parse(localStorage.getItem(SESSION_KEY)||"null"); }catch{ return null; } }
+    function todayKey(){ return new Date().toISOString().slice(0,10); }
+    function getAtt(){ try{ return JSON.parse(localStorage.getItem(ATT_KEY)||"{}"); }catch{ return {}; } }
+
+    function renderAtt(s){
+      const map = getAtt();
+      const t = map[s.phone+"_"+todayKey()];
+      const days = Object.keys(map).filter(k=>k.startsWith(s.phone+"_")).length;
+      document.getElementById("attDaysCount").textContent = days + " நாள்";
+      const badge = document.getElementById("attStatus");
+      const btn = document.getElementById("attBtn");
+      if(t){
+        badge.textContent = "இன்றைய வருகை பதிவானது ("+t+")";
+        badge.className = "att-badge ok";
+        btn.textContent = "Attendance Marked ✓";
+        btn.disabled = true;
+      }else{
+        badge.textContent = "இன்றைய வருகை இன்னும் பதியவில்லை";
+        badge.className = "att-badge pending";
+        btn.textContent = "Mark Today's Attendance";
+        btn.disabled = false;
+      }
+    }
+
+    function switchTab(name){
+      document.querySelectorAll("[data-tab-panel]").forEach(p=>p.classList.toggle("hide", p.dataset.tabPanel!==name));
+      document.querySelectorAll("[data-tab-btn]").forEach(b=>b.classList.toggle("active", b.dataset.tabBtn===name));
+    }
+
+    function render(){
+      const s = getSession();
+      if(!s){
+        document.getElementById("loginScreen").classList.remove("hide");
+        document.getElementById("appShell").classList.add("hide");
+        return;
+      }
+      document.getElementById("loginScreen").classList.add("hide");
+      document.getElementById("appShell").classList.remove("hide");
+      document.getElementById("hdrName").textContent = s.name;
+      document.getElementById("hdrBatch").textContent = s.batch;
+      document.getElementById("welcomeName").textContent = s.name;
+      document.getElementById("welcomePhone").textContent = "+91 "+s.phone;
+      document.getElementById("profName").textContent = s.name;
+      document.getElementById("profPhone").textContent = "+91 "+s.phone;
+      document.getElementById("profBatch").textContent = s.batch;
+      document.getElementById("profTime").textContent = s.loginAt;
+
+      const list = NOTES[s.batch] || NOTES["10th State Board"];
+      document.getElementById("hwList").innerHTML = list.map(x=>`<div class="hw-item"><div class="hw-title">${x}</div><div class="hw-meta">State Board • Class Notes</div></div>`).join("");
+      document.getElementById("teamList").innerHTML = TEAMS.map((t,i)=>`<div class="team-card"><div class="rank">#${i+1}</div><div class="team-info"><div class="team-name">${t.name}</div><div class="team-sub">${t.sub}</div></div><div class="star-pill">⭐ ${t.stars}</div></div>`).join("");
+      renderAtt(s);
+      switchTab("home");
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", ()=>{
+      hideErr();
+      const name = document.getElementById("nameInput").value.trim();
+      const phone = document.getElementById("phoneInput").value.replace(/\D/g,"").slice(0,10);
+      const batch = document.getElementById("batchInput").value;
+      const pin = document.getElementById("pinInput").value.trim().toUpperCase();
+      if(!name){ showErr("மாணவர் பெயரை உள்ளிடவும்."); return; }
+      if(phone.length !== 10){ showErr("சரியான 10-இலக்க மொபைல் எண்ணை உள்ளிடவும்."); return; }
+      if(pin !== PINS[batch]){ showErr("தவறான PIN! ("+batch+"-க்கு "+PINS[batch]+" போடவும்)"); return; }
+      localStorage.setItem(SESSION_KEY, JSON.stringify({name, phone, batch, loginAt: new Date().toLocaleString("ta-IN")}));
+      render();
+    });
+
+    document.getElementById("attBtn").addEventListener("click", ()=>{
+      const s = getSession();
+      if(!s) return;
+      const map = getAtt();
+      map[s.phone+"_"+todayKey()] = new Date().toLocaleTimeString("ta-IN",{hour:"2-digit",minute:"2-digit"});
+      localStorage.setItem(ATT_KEY, JSON.stringify(map));
+      renderAtt(s);
+    });
+
+    document.querySelectorAll("[data-tab-btn]").forEach(b=>b.addEventListener("click", ()=>switchTab(b.dataset.tabBtn)));
+    document.getElementById("logoutBtn").addEventListener("click", ()=>{ localStorage.removeItem(SESSION_KEY); render(); });
+    render();
+  </script>
 </body>
 </html>
