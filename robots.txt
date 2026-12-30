@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://snltuition.netlify.app/sitemap.xml
+Disallow: /paid-cbt.html
+Sitemap: https://snltuition.in/sitemap.xml
